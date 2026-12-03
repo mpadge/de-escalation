@@ -20,11 +20,11 @@ dev: ## Start dev server
 serve: ## Same as 'dev': Start dev server
 	$(ENGINE) run dev
 
-build: ## Build static site into out/
+build: ## Build static site into _site/
 	$(ENGINE) run build
 
-preview: build ## Build, then serve out/ locally at http://localhost:8000
-	python3 -m http.server 8000 --directory out
+preview: build ## Build, then serve _site/ at http://localhost:8080/de-escalation/
+	npx eleventy --serve --quiet
 
 check: ## Check that PLACEHOLDERS.md matches the placeholders in src/
 	./scripts/check-placeholders.sh

@@ -1,0 +1,11 @@
+{#- Plain links to the same page in the other language; no JavaScript. #}
+<nav aria-label="{{ t.switchLanguage }}">
+  <ul class="flex gap-3">
+    {%- for l in site.locales %}
+    <li>
+      {%- if l == lang %}<span aria-current="true" aria-label="{{ ui[l].languageName }}" lang="{{ l }}" class="font-semibold">{{ l | upper }}</span>
+      {%- else %}<a href="{{ page.url | localeUrl(l) }}" aria-label="{{ ui[l].languageName }}" lang="{{ l }}" hreflang="{{ l }}" class="underline">{{ l | upper }}</a>{% endif -%}
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>

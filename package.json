@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "clean": "rm -rf _site",
+    "build:css": "tailwindcss -i site/assets/input.css -o _site/assets/site.css --minify",
+    "build": "npm run clean && eleventy && npm run build:css",
+    "dev": "npm run clean && eleventy && (tailwindcss -i site/assets/input.css -o _site/assets/site.css --watch & eleventy --serve --quiet; wait)",
+    "dev:next": "next dev",
+    "build:next": "next build",
     "lint": "eslint"
   },
   "dependencies": {
@@ -14,6 +17,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@tailwindcss/cli": "4.3.3",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -22,5 +27,6 @@
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }

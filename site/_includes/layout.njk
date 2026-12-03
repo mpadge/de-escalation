@@ -1,0 +1,21 @@
+{%- set t = ui[lang] -%}
+<!doctype html>
+<html lang="{{ lang }}" class="h-full antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title == t.siteName %}{{ t.siteName }}{% else %}{{ title }} | {{ t.siteName }}{% endif %}</title>
+<meta name="description" content="{{ t.tagline }}">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="flex min-h-full flex-col">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2">{{ t.skipToContent }}</a>
+{% include "partials/header.njk" %}
+<main id="main" class="content mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+<h1 class="mb-6 text-3xl font-semibold">{{ title }}</h1>
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+</body>
+</html>
