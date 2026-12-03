@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Check the built site in _site/: no external requests, one h1 and one main,
+skip link, lang, no broken internal links. Usage: scripts/check-site.py [dir]"""
+import sys, re, pathlib
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+
+root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
+PREFIX = "/de-escalation/"
+
+class P(HTMLParser):
+    def __init__(s):
+        super().__init__(); s.tags = []; s.links = []; s.ids = set(); s.lang = None
+    def handle_starttag(s, t, a):
+        d = dict(a); s.tags.append(t)
+        if t == "html": s.lang = d.get("lang")
+        if "id" in d: s.ids.add(d["id"])
+        for k in ("href", "src", "action", "data", "poster"):
+            if k in d: s.links.append((t, k, d[k]))
+
+pages = {}
+errors = []
+for f in sorted(root.rglob("*.html")):
+    p = P(); p.feed(f.read_text()); pages[f] = p
+
+def target(href, src):
+    """Map a root-relative URL (with prefix) to a file in root."""
+    path = urlparse(href).path[len(PREFIX):]
+    t = root / path
+    return t / "index.html" if (t.is_dir() or href.endswith("/")) else t
+
+for f, p in pages.items():
+    rel = f.relative_to(root)
+    is404 = rel.name == "404.html"
+    if not p.lang: errors.append(f"{rel}: no lang")
+    if p.tags.count("h1") != 1: errors.append(f"{rel}: {p.tags.count('h1')} h1")
+    if p.tags.count("main") != 1: errors.append(f"{rel}: {p.tags.count('main')} main")
+    if not is404 and ("main" not in p.ids or ("a", "href", "#main") not in p.links):
+        errors.append(f"{rel}: skip link or #main missing")
+    for t, k, v in p.links:
+        u = urlparse(v)
+        if u.scheme or v.startswith("//"):
+            errors.append(f"{rel}: external {k}={v}"); continue
+        if v.startswith("#"):
+            if v[1:] not in p.ids: errors.append(f"{rel}: missing anchor {v}")
+            continue
+        if not v.startswith(PREFIX):
+            errors.append(f"{rel}: link without prefix {v}"); continue
+        tf = target(v, rel)
+        if not tf.exists(): errors.append(f"{rel}: broken {v}"); continue
+        if u.fragment and tf.suffix == ".html":
+            tp = pages.get(tf)
+            if tp and u.fragment not in tp.ids: errors.append(f"{rel}: missing anchor {v}")
+
+# External references inside CSS (url(), @import).
+for css in root.rglob("*.css"):
+    for m in re.findall(r"(?:url\(|@import\s+)['\"]?([^'\")\s]+)", css.read_text()):
+        if re.match(r"(https?:)?//", m): errors.append(f"{css.relative_to(root)}: external {m}")
+        elif not m.startswith("data:") and not (css.parent / m).exists():
+            errors.append(f"{css.relative_to(root)}: missing {m}")
+
+print(f"{len(pages)} pages checked")
+for e in errors: print("FAIL", e)
+if not errors: print("OK")
+sys.exit(1 if errors else 0)

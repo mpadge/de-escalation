@@ -1,4 +1,4 @@
-.PHONY: all help lint install dev serve build preview check outdated update
+.PHONY: all help lint install dev serve build preview check check-site outdated update
 
 ENGINE=npm
 
@@ -26,8 +26,11 @@ build: ## Build static site into _site/
 preview: build ## Build, then serve _site/ at http://localhost:8080/de-escalation/
 	npx eleventy --serve --quiet
 
-check: ## Check that PLACEHOLDERS.md matches the placeholders in src/
+check: ## Check that PLACEHOLDERS.md matches the placeholders in site/
 	./scripts/check-placeholders.sh
+
+check-site: build ## Build, then check _site/ (links, h1/main, no external requests)
+	python3 -I scripts/check-site.py
 
 outdated: ## Show 'npm outdated' packages
 	$(ENGINE) outdated || true

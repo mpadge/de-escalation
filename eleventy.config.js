@@ -38,8 +38,9 @@ export default function (eleventyConfig) {
   );
 
   // Card grid. {% cards %}{% card "Title", "/optional/link/" %}text{% endcard %}{% endcards %}
-  eleventyConfig.addPairedShortcode("cards", (content, cols = 2) =>
-    oneLine(`<div class="mt-6 grid gap-4 md:grid-cols-${Number(cols)}">${content}</div>`),
+  eleventyConfig.addPairedShortcode("cards", (content) =>
+    // Static class names only: Tailwind finds classes by scanning this file.
+    oneLine(`<div class="mt-6 grid gap-4 md:grid-cols-2">${content}</div>`),
   );
   eleventyConfig.addPairedShortcode("card", (content, title, href) =>
     oneLine(
