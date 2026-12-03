@@ -1,4 +1,4 @@
-.PHONY: all help lint install dev serve build preview check check-site outdated update
+.PHONY: all help install dev serve build preview check check-site outdated update
 
 ENGINE=npm
 
@@ -7,9 +7,6 @@ help: ## Show this help
 	@grep -E '^[a-zA-Z_%_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
 .DEFAULT_GOAL := help
-
-lint: ## Lint all files
-	$(ENGINE) run lint
 
 install: ## Install everything to run/build
 	$(ENGINE) install
@@ -38,5 +35,4 @@ outdated: ## Show 'npm outdated' packages
 update: ## Update a package: make update pkg=<package-name>
 	$(ENGINE) i $(pkg)@latest
 	$(ENGINE) install
-	$(ENGINE) run lint
 	$(ENGINE) run build

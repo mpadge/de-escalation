@@ -9,7 +9,8 @@
     "dev": "npm run clean && eleventy && (tailwindcss -i site/assets/input.css -o _site/assets/site.css --watch & eleventy --serve --quiet; wait)",
     "dev:next": "next dev",
     "build:next": "next build",
-    "lint": "eslint"
+    "lint": "eslint",
+    "encrypt": "scripts/encrypt.sh"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "staticrypt": "3.5.4",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
