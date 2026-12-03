@@ -1,0 +1,77 @@
+# Build the site, encrypt every page, publish ONLY the encrypted output to the
+# public output repo (<owner>/de-escalation, branch gh-pages).
+#
+# Secrets (set in this repo, never in a file):
+#   STATICRYPT_PASSWORD  the site password (16+ random characters)
+#   ACTIONS_DEPLOY_KEY   private half of the deploy key (write access to the
+#                        output repo only)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# This repo is only read; publishing uses the deploy key, not GITHUB_TOKEN.
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to commit SHAs (tag in the comment).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check site
+        run: python3 -I scripts/check-site.py
+
+      - name: Check placeholders
+        run: ./scripts/check-placeholders.sh
+
+      - name: Encrypt
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.STATICRYPT_PASSWORD }}
+        run: scripts/encrypt.sh
+
+      # Guard: never publish plaintext. Every page except 404.html must be a
+      # StatiCrypt page and must not contain the site's own markup.
+      - name: Verify nothing is plaintext
+        run: |
+          set -euo pipefail
+          n=0
+          while IFS= read -r f; do
+            grep -q staticryptEncryptedMsgUniqueVariableName "$f" || { echo "NOT ENCRYPTED: $f"; exit 1; }
+            if grep -q '<main' "$f"; then echo "PLAINTEXT MARKUP IN: $f"; exit 1; fi
+            n=$((n+1))
+          done < <(find encrypted -name '*.html' ! -name 404.html)
+          echo "$n encrypted pages verified"
+          [ "$n" -eq 16 ] || { echo "Expected 16 encrypted pages, found $n"; exit 1; }
+
+      - name: Publish encrypted/ to the output repo
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
+          external_repository: ${{ github.repository_owner }}/de-escalation
+          publish_branch: gh-pages
+          publish_dir: ./encrypted
+          force_orphan: true # keep no history of older encrypted builds
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: "Deploy ${{ github.sha }}"
