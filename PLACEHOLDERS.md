@@ -8,19 +8,10 @@ Every piece of text on the site that is not final. Each `id` matches a
 
 | id | Page (file) | What it is | Needed | Supplier |
 |---|---|---|---|---|
-| `home-problem` | Home (`index.md`) | Draft problem statement, from the shared docs | Partner confirms the wording (SS-20) | Partner |
-| `home-steps` | Home | Draft five study stages (the list below the marker) | Confirm or change the stages | Partner, owner |
-| `home-evidence-teaser` | Home | One-sentence teaser for the escalation study | Owner confirms the claim (SS-08) | Owner |
 | `models-shock-types` | Models (`models.md`) | How climate events enter the model; options listed, none chosen | Decision: parameterised, or 2 to 3 types (SS-21) | Partner |
 | `models-fit` | Models | Draft: how "de-escalation" fits the climate model | Answer; may change the site framing (SS-21) | Partner |
-| `models-diagram` | Models | Diagrams redrawn from the partner's sketches | Partner checks both diagrams | Partner |
-| `evidence-escalation` | Evidence (`evidence.md`) | Draft mechanics demonstration of the `escalation` study, from the unpublished synthesis | Owner confirms every claim and number; decision on release (SS-08) | Owner |
 | `evidence-models` | Evidence | Draft reference selection for the two models | Confirm the selection | Owner, partner |
-| `work-stages` | Work with us (`work-with-us.md`) | Draft five stages (the list below the marker) | Confirm the stages | Owner, partner |
-| `work-scope-price` | Work with us | "Scope and terms are agreed for each project." No prices or ranges | Neutral route descriptions (SS-07) | Owner, partner |
-| `work-ip` | Work with us | Code, data and IP terms | Decision on terms | Owner, partner |
 | `starter-a` | Models | Starter illustration for model 1 (one of: electoral choices and norms; network diffusion; macro crisis scenarios) | Choice and wording | Partner |
-| `work-bid` | Work with us | Wording on research proposals: at our own risk, roles and budgets depend on funding | Owner and partner confirm the wording | Owner, partner |
 | `work-partner-kit` | Work with us | One-page partner kit (profile, work-package template, evidence-status text, deliverables) | Write the kit | Owner, partner |
 | `about-bios` | About | Alexander's short bio, drafted from the shared docs (Mark's bio and the "why this pairing" text are approved by the owner and no longer marked) | Alexander approves his text and the use of his affiliation | Partner |
 | `about-research` | About | Selected publications and research contexts for both partners | Alexander confirms his list and project names; owner has confirmed his own | Partner |
@@ -35,13 +26,19 @@ Written from the notes, shown as normal text. Please confirm.
 
 - Tagline "Social simulation for research and policy." (`_data/ui/en.json`;
   kept from the earlier notes.)
-- Home model cards and the whole Models page (except the marked placeholders):
-  written from the partner's model specifications; the partner and owner confirm.
-- Work with us: the three route cards, the deliverables list, and the "what we
-  promise" list. Contact: the "what to tell us" list and the reply sentence. Written from the partner's notes; owner and
-  partner confirm.
-- Home "How we keep it honest": four commitments, from the partner's model
-  specifications. Owner and partner confirm.
+- Home page, now with no marked placeholders: the problem statement, the five
+  study stages, the model cards, the evidence sentence and "How we keep it
+  honest" (four commitments). Written from the partner's model specifications
+  and notes; the owner has approved the wording, the partner confirms it.
+- Models page (except the marked placeholders): written from the partner's model
+  specifications; the partner and owner confirm. This includes the two
+  diagrams, redrawn from the partner's sketches, which the partner should check
+  (no longer marked on the page).
+- Work with us: the three route cards, the deliverables list, the "what we
+  promise" list and the research-proposal section (at our own risk; roles and
+  budgets depend on funding and agreement). Contact: the "what to tell us" list
+  and the reply sentence. Written from the partner's notes; the owner has
+  approved the wording, the partner confirms it.
 - Privacy page: "sets no cookies and uses no analytics, trackers or external
   fonts or scripts". True of the build; not legally checked.
 - German interface strings in `_data/ui/de.json` (navigation, footer): written by Claude,
@@ -51,6 +48,8 @@ Written from the notes, shown as normal text. Please confirm.
 
 - Domain (SS-11): not hard-coded anywhere.
 - Other services beyond the three neutral routes: not shown.
-- Prices: none shown, none planned for now.
+- Prices and scope: none shown, none planned for now. The page no longer says
+  that scope and terms are agreed per project.
+- Code, data and IP terms: not stated on the site; undecided.
 - Partner names: to be used, with short bios and publications, once each
   person approves their own text (`about-bios`).

@@ -82,7 +82,3 @@ Two examples of the kind of question a first model could explore, one for each m
 
 - **Climate adaptation:** one municipality, one heatwave and one adaptation policy. We would compare an event without a policy; fair and unfair sharing of costs; accurate and mistaken beliefs about what others think; and high and low personal and collective efficacy. Support, backlash and no change are all allowed.
 - **Escalation, de-escalation and democratic change:** {% placeholder "starter-a" %}A starter illustration for model 1 will go here, once chosen.{% endplaceholder %}
-
-<h2 id="diagrams">About the diagrams</h2>
-
-{% placeholder "models-diagram", "To confirm" %}The diagrams were redrawn from the partner’s sketches for this site. The partner checks them.{% endplaceholder %}

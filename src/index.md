@@ -3,7 +3,7 @@ title: de-escalation
 ---
 <p class="text-xl">Social simulation for research and policy.</p>
 
-{% placeholder "home-problem", "Draft, to confirm" %}Research projects often need to understand how people, networks and institutions interact over time, but standard statistical analysis cannot directly test those evolving scenarios. We build, document and explain simulation models for the question you have, and show how far the results depend on the assumptions behind them.{% endplaceholder %}
+We build, document and explain simulation models of your research questions. We then work with you to test how results depend on your assumptions, and to identify the influential levers that have the strongest influence on system behaviour.
 
 ## Two models
 
@@ -16,17 +16,15 @@ title: de-escalation
 {% endcard %}
 {% endcards %}
 
-## How a study works
+<h2 id="study">How a study works</h2>
 
-{% placeholder "home-steps", "Draft, to confirm" %}The stages below are drawn from the partner’s notes. The owner and partner confirm them.{% endplaceholder %}
+1. You define research questions and outcomes you want or expect to observe.
+2. Together, we compare relevant social theories and evidence.
+3. We develop a model of agents, networks, contexts, and event or policy modules.
+4. We run contrasting scenarios and sensitivity analyses.
+5. Together, we explore how your assumptions influence results, and which evidence supports or refutes your assumptions.
 
-1. Define the question and the outcome you want to observe.
-2. Compare the relevant social theories and the evidence behind them.
-3. Set up the agents, networks, context and the event or policy modules.
-4. Run contrasting scenarios and sensitivity analyses.
-5. Show which results depend on which assumptions, what the evidence supports, and what stays uncertain.
-
-You receive a documented model, the results, a plain-language synthesis and a report. See the [ways to work with us](/work-with-us/).
+You receive a documented model, results, a plain-language synthesis and a report. See the [ways to work with us](/work-with-us/).
 
 ## How we keep it honest
 
@@ -41,4 +39,4 @@ You receive a documented model, the results, a plain-language synthesis and a re
 
 ## Evidence
 
-{% status "simulated" %} {% placeholder "home-evidence-teaser", "Draft, to confirm" %}In our simulated networks, how visible conflict outcomes are and how clustered influence is shape escalation more than individual sensitivity does. This is unpublished simulation work.{% endplaceholder %} [See the evidence page](/evidence/).
+{% status "simulated" %} The [evidence page](/evidence/) demonstrates how one simulated social network reveals escalation is influence more by the shape of clusters of influence than by individual sensitivity.
