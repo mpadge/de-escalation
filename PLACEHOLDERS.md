@@ -11,9 +11,9 @@ Every piece of text on the site that is not final. Each `id` matches a
 | `home-problem` | Home (`index.md`) | Draft problem statement, from the shared docs (problem statement) | Agreed problem statement (SS-20) | Partner |
 | `home-steps` | Home | Draft four study stages | Confirm or change the stages | Partner, owner |
 | `home-evidence-teaser` | Home | One-sentence teaser for the escalation study | Sentence, once the write-up exists (SS-08) | Owner |
-| `models-shock-types` | Models (`models.md`) | Climate shock types undecided | Decision: parameterised or 2 to 3 types | Partner |
-| `models-fit` | Models | How "de-escalation" fits the climate model | Answer; may change the site framing | Partner |
-| `models-diagram` | Models | Model diagrams, partner sketches | Sketches (SS-20), then diagrams | Partner |
+| `models-shock-types` | Models (`models.md`) | How climate events enter the model; options listed, none chosen | Decision: parameterised, or 2 to 3 types (SS-21) | Partner |
+| `models-fit` | Models | Draft: how "de-escalation" fits the climate model | Answer; may change the site framing (SS-21) | Partner |
+| `models-diagram` | Models | Diagrams redrawn from the partner's sketches | Partner checks both diagrams | Partner |
 | `evidence-escalation` | Evidence (`evidence.md`) | Draft mechanics demonstration of the `escalation` study, from the unpublished synthesis | Owner confirms every claim and number; decision on release (SS-08) | Owner |
 | `evidence-models` | Evidence | Draft reference selection for the two models | Confirm the selection | Owner, partner |
 | `work-stages` | Work with us (`work-with-us.md`) | Draft study stages | Confirm stages | Owner, partner |
@@ -35,10 +35,8 @@ Written from the notes, shown as normal text. Please confirm.
 
 - Tagline "Social simulation for research and policy." (`_data/ui/en.json`;
   kept from the earlier notes.)
-- Home model cards: "how beliefs and willingness to change move between
-  individuals, groups and society".
-- Models page: "It asks how escalation and de-escalation arise from what
-  happens between these levels."
+- Home model cards and the whole Models page (except the marked placeholders):
+  written from the partner's model specifications; the partner and owner confirm.
 - Privacy page: "sets no cookies and uses no analytics, trackers or external
   fonts or scripts". True of the build; not legally checked.
 - German interface strings in `_data/ui/de.json` (navigation, footer): written by Claude,

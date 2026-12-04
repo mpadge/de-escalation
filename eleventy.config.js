@@ -69,6 +69,18 @@ export default function (eleventyConfig) {
     );
   });
 
+  // Inline SVG diagram from src/_includes/diagrams/, with a caption. The SVG
+  // carries its own <title> and <desc>. Inline, so it is encrypted with the page.
+  // {% diagram "model-a", "Caption" %}
+  eleventyConfig.addShortcode("diagram", (name, caption) => {
+    const svg = readFileSync(join("src/_includes/diagrams", `${name}.svg`), "utf8")
+      .replace("<svg ", '<svg class="h-auto w-full" ');
+    return oneLine(
+      `<figure class="mt-6 max-w-3xl">${svg}` +
+        `<figcaption class="mt-2 text-sm text-muted">${md.renderInline(caption)}</figcaption></figure>`,
+    );
+  });
+
   // Figure from src/assets/figures/, embedded in the page as a data URI.
   // Why: encrypt.sh encrypts only HTML, so a separate image file would be
   // public. Inline, it is encrypted with the page text.

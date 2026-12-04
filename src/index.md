@@ -8,11 +8,11 @@ title: de-escalation
 ## Two models
 
 {% cards %}
-{% card "Escalation and de-escalation", "/models/#escalation" %}
-A micro-meso-macro social model: how beliefs and willingness to change move between individuals, groups and society.
+{% card "Escalation, de-escalation and democratic change", "/models/#escalation" %}
+{% status "conceptual" %} A micro-meso-macro social model: how beliefs and willingness to change move between individuals, groups and society, and which levers matter most.
 {% endcard %}
 {% card "Climate adaptation", "/models/#climate" %}
-The same model, embedded in a regional climate level that acts as a slow driver or a sudden shock.
+{% status "conceptual" %} The same design with a climate and weather layer from outside: why events lead some people to act, others to push back, and many to do nothing.
 {% endcard %}
 {% endcards %}
 
