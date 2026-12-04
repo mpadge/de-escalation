@@ -140,3 +140,30 @@ a {
     display: none !important;
   }
 }
+
+/* Semi-floating header: sticky, slides away on scroll down, returns on scroll up
+   (script in layout.njk). Without script it simply stays visible. */
+html {
+  scroll-padding-top: var(--header-h, 5rem); /* anchors are not hidden under the header */
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30; /* above the status panels (20) */
+  background: var(--background);
+  transition: transform 0.2s ease;
+}
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}
+@media print {
+  .site-header {
+    position: static;
+    transform: none !important;
+  }
+}

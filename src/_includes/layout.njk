@@ -66,6 +66,30 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeAll();
   });
+
+  // Header: hide on scroll down, show on any scroll up, always show at the top.
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var last = window.scrollY, ticking = false;
+    var measure = function () {
+      document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    };
+    var show = function () { header.classList.remove("is-hidden"); };
+    var update = function () {
+      var y = Math.max(window.scrollY, 0), dy = y - last;
+      if (y <= header.offsetHeight) show();
+      else if (dy > 4) header.classList.add("is-hidden");
+      else if (dy < -2) show();
+      last = y;
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    header.addEventListener("focusin", show); // keyboard users never tab into a hidden header
+    window.addEventListener("resize", measure);
+    measure();
+  }
 })();
 </script>
 </body>
