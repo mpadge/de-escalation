@@ -24,7 +24,7 @@ Every piece of text on the site that is not final. Each `id` matches a
 | `work-partner-kit` | Work with us | One-page partner kit (profile, work-package template, evidence-status text, deliverables) | Write the kit | Owner, partner |
 | `about-bios` | About | Alexander's short bio, drafted from the shared docs (Mark's bio and the "why this pairing" text are approved by the owner and no longer marked) | Alexander approves his text and the use of his affiliation | Partner |
 | `about-research` | About | Selected publications and research contexts for both partners | Alexander confirms his list and project names; owner has confirmed his own | Partner |
-| `contact-route` | Contact (`contact.md`) | "Contact route to follow" | Neutral statements for now; no address, form or email | Owner |
+| `contact-route` | Contact (`contact.md`) | "Details to follow": no contact address, form or email yet | Decide the contact route (address or EU-hosted form) before the site is public | Owner |
 | `impressum-legal` | Impressum (`impressum.md`) | Legal notice fields | Legal form, address, registration, VAT, responsible person (SS-11, SS-12) | Owner, partner |
 | `privacy-legal` | Privacy (`privacy.md`) | Full privacy notice | Hosting details, data-request contact, legal check (SS-12) | Owner |
 | `de-stub` | Every `de` page (`de/*.md`) | German text to follow | German translation of all pages and strings | Owner, partner |
@@ -38,7 +38,7 @@ Written from the notes, shown as normal text. Please confirm.
 - Home model cards and the whole Models page (except the marked placeholders):
   written from the partner's model specifications; the partner and owner confirm.
 - Work with us: the three route cards, the deliverables list, and the "what we
-  promise" and enquiry lists. Written from the partner's notes; owner and
+  promise" list. Contact: the "what to tell us" list and the reply sentence. Written from the partner's notes; owner and
   partner confirm.
 - Home "How we keep it honest": four commitments, from the partner's model
   specifications. Owner and partner confirm.

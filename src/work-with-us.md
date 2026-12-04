@@ -61,12 +61,4 @@ To prepare this we need from you: the research question, the data you expect to 
 
 ## Get in touch
 
-When you contact us, it helps to say:
-
-- your question;
-- your institution;
-- the decision or question the results should support;
-- the data you have;
-- your timing.
-
-See the [contact page](/contact/).
+The [contact page](/contact/) says what to tell us and how we reply.
