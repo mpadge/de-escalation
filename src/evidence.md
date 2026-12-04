@@ -5,13 +5,11 @@ We show write-ups: findings and plain-language syntheses. We do not publish our 
 
 Every result and model on this site has one of three labels:
 
-- **Simulated (unpublished):** a result from our own simulation. Not peer reviewed, not calibrated to real-world data.
-- **Conceptual:** a model design that is not yet implemented.
-- **Literature-informed:** a mechanism or design choice that rests on published research. It informs the model; it does not validate it.
+- {% status "simulated" %} A result from our own simulation. Unpublished, not peer reviewed, not calibrated to real-world data.
+- {% status "conceptual" %} A model design that is not yet implemented.
+- {% status "sourced" %} A mechanism or design choice that rests on cited published research. It informs the model; it does not validate it.
 
-<h2 id="escalation">Escalation: a mechanics demonstration</h2>
-
-**Simulated (unpublished)**
+<h2 id="escalation">Escalation: a mechanics demonstration {% status "simulated" %}</h2>
 
 {% placeholder "evidence-escalation", "Draft, to confirm" %}Summarised from the unpublished non-technical synthesis of the escalation study. The owner confirms every claim and number before release.{% endplaceholder %}
 
@@ -25,9 +23,9 @@ Every result and model on this site has one of three labels:
 2. **Escalation raises inequality of social power.** In the baseline model, 98.6% of 1,000 configurations showed higher equilibrium inequality when the group started more escalatory. In the extended model it held in every configuration.
 3. **Structure matters more than individuals.** Conflict visibility (how widely the outcomes of conflicts are observed), network locality (how clustered influence is) and encounter group size were the main levers. The average level and the spread of individual sensitivity to social signals had the least influence of any feature, across all four outcomes.
 
-{% figure "group_size_locality_amplification.png", "Heat map of the amplification ratio by mean encounter group size (1 to 5) and network locality (0 to 2). The ratio exceeds 1 only in a small region at the left, where encounter groups are small (up to about 2) and network locality is low, between roughly 0.1 and 0.4. Elsewhere it is below 1.", "**Where social feedback amplifies escalation.** The amplification ratio by encounter group size and network locality. The dashed line marks a ratio of 1. Simulated, unpublished." %}
+{% figure "group_size_locality_amplification.png", "Heat map of the amplification ratio by mean encounter group size (1 to 5) and network locality (0 to 2). The ratio exceeds 1 only in a small region at the left, where encounter groups are small (up to about 2) and network locality is low, between roughly 0.1 and 0.4. Elsewhere it is below 1.", "**Where social feedback amplifies escalation.** The amplification ratio by encounter group size and network locality. The dashed line marks a ratio of 1. Simulated results are unpublished." %}
 
-{% figure "intervention_levers.png", "Bar chart of influence scores for six structural features across four outcomes: amplification, equilibrium inequality, transient inequality and power concentration. Conflict visibility and network locality score highest. Bridge connectivity is intermediate. Sensitivity spread, group size and mean sensitivity score lowest.", "**What drives the outcomes.** Influence of each structural feature on four outcomes; higher means more influence. Group size scores low overall but acts as a gate for amplification. Simulated, unpublished." %}
+{% figure "intervention_levers.png", "Bar chart of influence scores for six structural features across four outcomes: amplification, equilibrium inequality, transient inequality and power concentration. Conflict visibility and network locality score highest. Bridge connectivity is intermediate. Sensitivity spread, group size and mean sensitivity score lowest.", "**What drives the outcomes.** Influence of each structural feature on four outcomes; higher means more influence. Group size scores low overall but acts as a gate for amplification. Simulated results are unpublished." %}
 
 **What it implies, within the model.** The results rank four levers. Making conflict outcomes less visible has the most influence. Letting social influence flow broadly rather than in tight clusters comes next. Keeping encounter groups larger and more mixed also helps. Targeting individual sensitivity is the weakest lever. These are results about the simulated model, not tested policy advice.
 
@@ -42,9 +40,7 @@ Every result and model on this site has one of three labels:
 
 **What these results are not:** forecasts, calibrated estimates, or predictions about any real group or person.
 
-<h2 id="models">Evidence behind the two models</h2>
-
-**Literature-informed**
+<h2 id="models">Evidence behind the two models {% status "sourced" %}</h2>
 
 {% placeholder "evidence-models", "Draft, to confirm" %}A selection of the published research that informs the model design, from the project's working evidence matrices. Owner and partner confirm the selection.{% endplaceholder %}
 

@@ -20,6 +20,13 @@
   --rule: #d8d8d8;
   --placeholder-bg: #fff4cc;
   --placeholder-fg: #5c4400;
+  /* Status labels. Text on its own background: 9.8, 8.7 and 7.1 to 1. */
+  --status-simulated-bg: #efe9fb;
+  --status-simulated-fg: #43257d;
+  --status-conceptual-bg: #fbe9ee;
+  --status-conceptual-fg: #7a1d3a;
+  --status-sourced-bg: #e5f2e6;
+  --status-sourced-fg: #1d5a2a;
 }
 
 @theme inline {
@@ -30,6 +37,12 @@
   --color-rule: var(--rule);
   --color-placeholder-bg: var(--placeholder-bg);
   --color-placeholder-fg: var(--placeholder-fg);
+  --color-status-simulated-bg: var(--status-simulated-bg);
+  --color-status-simulated-fg: var(--status-simulated-fg);
+  --color-status-conceptual-bg: var(--status-conceptual-bg);
+  --color-status-conceptual-fg: var(--status-conceptual-fg);
+  --color-status-sourced-bg: var(--status-sourced-bg);
+  --color-status-sourced-fg: var(--status-sourced-fg);
   --font-sans: "Geist", system-ui, sans-serif;
 }
 

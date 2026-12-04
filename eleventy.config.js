@@ -52,6 +52,23 @@ export default function (eleventyConfig) {
     ),
   );
 
+  // Status pill: how far a result or model can be trusted. {% status "simulated" %}
+  // Colour is never the only cue: the word, a symbol and the border style differ.
+  // Static class names only: Tailwind finds classes by scanning this file.
+  const STATUS = {
+    simulated: ["Simulated", "\u25c6", "border-solid bg-status-simulated-bg text-status-simulated-fg border-status-simulated-fg"],
+    conceptual: ["Conceptual", "\u25cb", "border-dashed bg-status-conceptual-bg text-status-conceptual-fg border-status-conceptual-fg"],
+    sourced: ["Sourced", "\u25aa", "border-dotted bg-status-sourced-bg text-status-sourced-fg border-status-sourced-fg"],
+  };
+  eleventyConfig.addShortcode("status", (name) => {
+    if (!STATUS[name]) throw new Error(`status: unknown label "${name}"`);
+    const [label, symbol, classes] = STATUS[name];
+    return oneLine(
+      `<span class="inline-block whitespace-nowrap rounded-full border-2 px-2 align-middle text-xs font-semibold uppercase tracking-wide ${classes}">` +
+        `<span aria-hidden="true">${symbol}</span> ${label}</span>`,
+    );
+  });
+
   // Figure from src/assets/figures/, embedded in the page as a data URI.
   // Why: encrypt.sh encrypts only HTML, so a separate image file would be
   // public. Inline, it is encrypted with the page text.
