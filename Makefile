@@ -23,7 +23,7 @@ build: ## Build static site into _site/
 preview: build ## Build, then serve _site/ at http://localhost:8080/de-escalation/
 	npx eleventy --serve --quiet
 
-check: ## Check that PLACEHOLDERS.md matches the placeholders in site/
+check: ## Check that PLACEHOLDERS.md matches the placeholders in src/
 	./scripts/check-placeholders.sh
 
 check-site: build ## Build, then check _site/ (links, h1/main, no external requests)

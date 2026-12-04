@@ -1,7 +1,7 @@
 # Placeholders
 
 Every piece of text on the site that is not final. Each `id` matches a
-`{% placeholder "..." %}` in `site/` (shown on the site as a yellow
+`{% placeholder "..." %}` in `src/` (shown on the site as a yellow
 "Placeholder:" marker). Check with `make check`.
 
 "Supplier" is who has to provide or decide it. Partner = the sociology expert.

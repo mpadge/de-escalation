@@ -18,8 +18,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("lang", "en");
 
   eleventyConfig.addPassthroughCopy({
-    "site/assets/fonts": "assets/fonts",
-    "site/favicon.ico": "favicon.ico",
+    "src/assets/fonts": "assets/fonts",
+    "src/favicon.ico": "favicon.ico",
   });
 
   // `/models/` <-> `/de/models/`. English (the default) has no prefix.
@@ -51,7 +51,7 @@ export default function (eleventyConfig) {
   );
 
   return {
-    dir: { input: "site", output: "_site", includes: "_includes", data: "_data" },
+    dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
     pathPrefix: "/de-escalation/",
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
