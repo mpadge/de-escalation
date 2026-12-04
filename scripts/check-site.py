@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 PREFIX = "/de-escalation/"
-LINK_HOSTS = {"doi.org", "pubmed.ncbi.nlm.nih.gov"}  # outbound reference links only
+LINK_HOSTS = {"doi.org", "pubmed.ncbi.nlm.nih.gov", "fgz-risc.de", "mpadge.eu"}  # outbound reference links only
 
 class P(HTMLParser):
     def __init__(s):

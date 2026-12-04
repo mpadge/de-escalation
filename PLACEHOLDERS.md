@@ -22,8 +22,8 @@ Every piece of text on the site that is not final. Each `id` matches a
 | `starter-a` | Models | Starter illustration for model 1 (one of: electoral choices and norms; network diffusion; macro crisis scenarios) | Choice and wording | Partner |
 | `work-bid` | Work with us | Wording on research proposals: at our own risk, roles and budgets depend on funding | Owner and partner confirm the wording | Owner, partner |
 | `work-partner-kit` | Work with us | One-page partner kit (profile, work-package template, evidence-status text, deliverables) | Write the kit | Owner, partner |
-| `about-why` | About (`about.md`) | Draft "why this pairing", from the shared docs | Confirm wording | Partner |
-| `about-bios` | About | Role descriptions, affiliations, legal details | Text; names only if decided to name | Owner, partner |
+| `about-bios` | About | Alexander's short bio, drafted from the shared docs (Mark's bio and the "why this pairing" text are approved by the owner and no longer marked) | Alexander approves his text and the use of his affiliation | Partner |
+| `about-research` | About | Selected publications and research contexts for both partners | Alexander confirms his list and project names; owner has confirmed his own | Partner |
 | `contact-route` | Contact (`contact.md`) | "Contact route to follow" | Neutral statements for now; no address, form or email | Owner |
 | `impressum-legal` | Impressum (`impressum.md`) | Legal notice fields | Legal form, address, registration, VAT, responsible person (SS-11, SS-12) | Owner, partner |
 | `privacy-legal` | Privacy (`privacy.md`) | Full privacy notice | Hosting details, data-request contact, legal check (SS-12) | Owner |

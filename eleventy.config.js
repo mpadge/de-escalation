@@ -44,10 +44,17 @@ export default function (eleventyConfig) {
     // Static class names only: Tailwind finds classes by scanning this file.
     oneLine(`<div class="mt-6 grid gap-4 md:grid-cols-2">${content}</div>`),
   );
+  // With a link, the whole card is clickable (the link's ::after covers the card).
   eleventyConfig.addPairedShortcode("card", (content, title, href) =>
     oneLine(
-      `<article class="rounded border border-rule p-5"><h3 class="text-lg font-semibold">` +
-        (href ? `<a href="${esc(href)}">${esc(title)}</a>` : esc(title)) +
+      `<article class="rounded border border-rule p-5${href ? " relative focus-within:outline focus-within:outline-2 focus-within:outline-accent" : ""}">` +
+        `<h3 class="text-lg font-semibold">` +
+        (href
+          ? /^https?:/.test(href)
+            ? // External: new tab, no opener or referrer; screen readers are told.
+              `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0">${esc(title)}<span class="sr-only"> (opens in a new tab)</span></a>`
+            : `<a href="${esc(href)}" class="after:absolute after:inset-0">${esc(title)}</a>`
+          : esc(title)) +
         `</h3><div class="mt-2 space-y-2 text-muted">${md.render(content.trim())}</div></article>`,
     ),
   );

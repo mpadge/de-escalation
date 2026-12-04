@@ -102,6 +102,7 @@ a {
    Without script, hover and focus still work. */
 .status-wrap {
   position: relative;
+  z-index: 1; /* above a card's whole-card link */
   display: inline-block;
 }
 .status-panel {
