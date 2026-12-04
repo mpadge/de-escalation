@@ -3,7 +3,7 @@ title: de-escalation
 ---
 <p class="text-xl">Social simulation for research and policy.</p>
 
-{% placeholder "home-problem" %}Draft problem statement, to be replaced. Decisions about social systems (escalation, polarisation, diffusion, cooperation) are often made on intuition or on static statistics. Simulation lets you test “what if” before acting. Off-the-shelf tools rarely fit the question: sociologists understand the mechanisms but seldom build the software, and developers build the software but seldom know the mechanisms. We cover both.{% endplaceholder %}
+{% placeholder "home-problem", "Draft, to confirm" %}Research projects often need to understand how people, networks and institutions interact over time, but standard statistical analysis cannot directly test those evolving scenarios. We build, document and explain simulation models for the question you have, and show how far the results depend on the assumptions behind them.{% endplaceholder %}
 
 ## Two models
 
@@ -18,15 +18,27 @@ title: de-escalation
 
 ## How a study works
 
-{% placeholder "home-steps" %}Draft stages, to be confirmed with the partner.{% endplaceholder %}
+{% placeholder "home-steps", "Draft, to confirm" %}The stages below are drawn from the partner’s notes. The owner and partner confirm them.{% endplaceholder %}
 
-1. Frame your question in terms of social mechanisms.
-2. Build the simulation model for that question.
-3. Run and analyse the simulations.
-4. Hand over a synthesis and a report you can use.
+1. Define the question and the outcome you want to observe.
+2. Compare the relevant social theories and the evidence behind them.
+3. Set up the agents, networks, context and the event or policy modules.
+4. Run contrasting scenarios and sensitivity analyses.
+5. Show which results depend on which assumptions, what the evidence supports, and what stays uncertain.
 
-One study, one fixed price, agreed before work starts. [Work with us](/work-with-us/).
+You receive a documented model, the results, a plain-language synthesis and a report. See the [ways to work with us](/work-with-us/).
+
+## How we keep it honest
+
+{% cards %}
+{% card "What we commit to" %}
+- Every causal link in a model is documented: its definition, the study behind it and how certain it is.
+- Attitudes, intentions and actions are modelled separately.
+- We report scenarios and sensitivity analyses, not forecasts.
+- Models are described in a standard format (ODD), and parameters are versioned and reviewed by a subject expert.
+{% endcard %}
+{% endcards %}
 
 ## Evidence
 
-{% placeholder "home-evidence-teaser" %}One general sentence on the escalation study, to follow once the write-up is ready.{% endplaceholder %} [See the evidence page](/evidence/).
+{% status "simulated" %} {% placeholder "home-evidence-teaser", "Draft, to confirm" %}In our simulated networks, how visible conflict outcomes are and how clustered influence is shape escalation more than individual sensitivity does. This is unpublished simulation work.{% endplaceholder %} [See the evidence page](/evidence/).
