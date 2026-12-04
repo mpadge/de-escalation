@@ -15,27 +15,27 @@ We show write-ups: findings and plain-language syntheses. We do not publish our 
 - When the baseline tendency to escalate rises in a group, does the social environment amplify or absorb that change?
 - And does escalation concentrate social power in the people who escalate most?
 
-**Methods:** Dynamic agents embedded in realistic, naturally hierarchical (scale-free) social networks, with repeated small-group encounters. Individuals choose to escalate or to cooperate. Group outcomes update both individual behaviours and social ties, so social structure and behaviour evolve together. We ran this across thousands of structural configurations and used sensitivity analyses to find which social or structural levers had the greatest effects.
+**Methods:** Dynamic agents (populations of 50) embedded in realistic, naturally hierarchical (scale-free) social networks, with repeated small-group encounters. Individuals choose to escalate or to cooperate. Group outcomes update both individual behaviours and social ties, so social structure and behaviour evolve together. We ran this across thousands of structural configurations, fitted a statistical emulator (a Gaussian process) to the results, and used sensitivity analyses to find which social or structural levers had the greatest effects.
 
 **What we found**
 
-1. **The social environment mostly dampens initial increases in escalation.** The environment amplified increases in escalation in about 2.5% of all general parameter configurations, and in only 10-15% of the broader baseline when structural extremes were included. Amplification only arose when average encounter group sizes were small.
-2. **Escalation raises inequalities in social power.** Almost all configurations showed higher equilibrium inequality in social power or influence in response to increased initial escalation.
-3. **Structure matters more than individuals.** The primary levers of amplified escalation were conflict visibility (how widely the outcomes of conflicts are observed), network locality (how clustered influence is), and encounter group size. Average level and spread of individual sensitivity to social signals had the least influence of any feature.
+1. **The social environment mostly dampens initial increases in escalation.** The environment amplified increases in escalation in only about 2.5% of the structural space explored in the most refined analysis, and in 10-15% of the broader baseline analysis when structural extremes were included. Amplification only arose when average encounter group sizes were small.
+2. **Escalation raises inequalities in social power.** Almost all configurations showed higher equilibrium inequality in social power in response to increased initial escalation. People who escalated most also tended to become more central, and more so where influence was locally clustered.
+3. **Structure matters more than individuals.** The primary levers were conflict visibility (how widely the outcomes of conflicts are observed) and network locality (how clustered influence is). Encounter group size had low influence overall but acts as a gate: amplification is only possible when groups are small. The average level and spread of individual sensitivity to social signals had very little influence.
 
 {% figure "group_size_locality_amplification.png", "Heat map of the amplification ratio by mean encounter group size (1 to 5) and network locality (0 to 2). The ratio exceeds 1 only in a small region at the left, where encounter groups are small (up to about 2) and network locality is low, between roughly 0.1 and 0.4. Elsewhere it is below 1.", "**Where social feedback amplifies escalation.** The amplification ratio by encounter group size and network locality. The dashed line marks a ratio of 1. Simulated results are unpublished." %}
 
 {% figure "intervention_levers.png", "Bar chart of influence scores for six structural features across four outcomes: amplification, equilibrium inequality, transient inequality and power concentration. Conflict visibility and network locality score highest. Bridge connectivity is intermediate. Sensitivity spread, group size and mean sensitivity score lowest.", "**What drives the outcomes.** Influence of each structural feature on four outcomes; higher means more influence. Group size scores low overall but acts as a gate for amplification. Simulated results are unpublished." %}
 
-**What it implies, within the model.** The simulation enabled us to identify the following four levers, and rank them from strongest to weakest in terms of their effect in dampening any spread of social escalation:
+**What it implies, within the model.** The simulation enabled us to identify the following four levers, which the project's synthesis ranks from strongest to weakest in terms of their effect in dampening any spread of social escalation:
 - Reduce the social visibility of conflict outcomes.
 - Let social influence flow broadly, rather than being confined within tight clusters.
-- Encourage larger and more diverse social groups.
-- Target individual sensitivities to escalation.
+- Encourage larger and more diverse social groups. This prevents amplification, but larger groups also produced larger short-term spikes in inequality.
+- Target individual sensitivities to escalation. This had the least effect.
 
 These results were derived from a purely theoretical simulation that is not calibrated to any external or empirical data.
 
-**Why it matters for our work.** This purely theoretical study is able to shows how our simulation models can effectively identify and rank social levers. Comparing competing assumptions in this way is what we aim to do with the two models on the [models page](/models/). Applied versions of both, grounded in empirical data, are planned.
+**Why it matters for our work.** This purely theoretical study shows how our simulation models can effectively identify and rank social levers. Comparing competing assumptions in this way is what we aim to do with the two models on the [models page](/models/). Applied versions of both, grounded in empirical data, are planned.
 
 **Limits of this study**
 
