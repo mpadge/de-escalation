@@ -16,12 +16,12 @@ Every piece of text on the site that is not final. Each `id` matches a
 | `models-diagram` | Models | Diagrams redrawn from the partner's sketches | Partner checks both diagrams | Partner |
 | `evidence-escalation` | Evidence (`evidence.md`) | Draft mechanics demonstration of the `escalation` study, from the unpublished synthesis | Owner confirms every claim and number; decision on release (SS-08) | Owner |
 | `evidence-models` | Evidence | Draft reference selection for the two models | Confirm the selection | Owner, partner |
-| `work-stages` | Work with us (`work-with-us.md`) | Draft study stages | Confirm stages | Owner, partner |
-| `work-scope-price` | Work with us | No prices for now; scope and terms agreed per project | Neutral route descriptions (SS-07) | Owner, partner |
+| `work-stages` | Work with us (`work-with-us.md`) | Draft five stages (the list below the marker) | Confirm the stages | Owner, partner |
+| `work-scope-price` | Work with us | "Scope and terms are agreed for each project." No prices or ranges | Neutral route descriptions (SS-07) | Owner, partner |
 | `work-ip` | Work with us | Code, data and IP terms | Decision on terms | Owner, partner |
 | `starter-a` | Models | Starter illustration for model 1 (one of: electoral choices and norms; network diffusion; macro crisis scenarios) | Choice and wording | Partner |
-| `work-bid` | Work with us | "In your bid": what we need, what we provide | Text for grant writers | Owner, partner |
-| `work-partner-kit` | Work with us | One-page partner kit with proposal text | Write the kit | Owner, partner |
+| `work-bid` | Work with us | Wording on research proposals: at our own risk, roles and budgets depend on funding | Owner and partner confirm the wording | Owner, partner |
+| `work-partner-kit` | Work with us | One-page partner kit (profile, work-package template, evidence-status text, deliverables) | Write the kit | Owner, partner |
 | `about-why` | About (`about.md`) | Draft "why this pairing", from the shared docs | Confirm wording | Partner |
 | `about-bios` | About | Role descriptions, affiliations, legal details | Text; names only if decided to name | Owner, partner |
 | `contact-route` | Contact (`contact.md`) | "Contact route to follow" | Neutral statements for now; no address, form or email | Owner |
@@ -37,6 +37,9 @@ Written from the notes, shown as normal text. Please confirm.
   kept from the earlier notes.)
 - Home model cards and the whole Models page (except the marked placeholders):
   written from the partner's model specifications; the partner and owner confirm.
+- Work with us: the three route cards, the deliverables list, and the "what we
+  promise" and enquiry lists. Written from the partner's notes; owner and
+  partner confirm.
 - Home "How we keep it honest": four commitments, from the partner's model
   specifications. Owner and partner confirm.
 - Privacy page: "sets no cookies and uses no analytics, trackers or external

@@ -1,24 +1,72 @@
 ---
 title: Work with us
 ---
-## A fixed-price study
+There are three ways to work with us. None is preferred: which one fits depends on your question, your organisation and your budget.
 
-Our main offer is one study, delivered at a fixed price agreed before work starts. You receive a **hand-over synthesis** and a **report**.
+{% cards %}
+{% card "Scientific consulting" %}
+A public institution, NGO or other organisation commissions advice, analysis or scenarios on a question about social dynamics.
+{% endcard %}
+{% card "Research collaboration" %}
+A modelling contribution to a research project or consortium, whether it is proposed or already funded.
+{% endcard %}
+{% card "Custom simulation study" %}
+A defined study: a documented model built for your question, scenarios, and a plain-language synthesis and report.
+{% endcard %}
+{% endcards %}
 
-{% placeholder "work-stages" %}Draft stages, to be confirmed: framing the question, building the model, running and analysing simulations, hand-over.{% endplaceholder %}
+{% placeholder "work-scope-price", "To confirm" %}Scope and terms are agreed for each project.{% endplaceholder %}
 
-{% placeholder "work-scope-price" %}Scope and price are set per study. There is no price list yet.{% endplaceholder %}
+## What a project typically contains
 
-{% placeholder "work-ip" %}Terms for code, data and intellectual property are not decided yet.{% endplaceholder %}
+{% placeholder "work-stages", "Draft, to confirm" %}These stages are drawn from the partner’s notes. The owner and partner confirm them.{% endplaceholder %}
 
-<h2 id="bid">In your bid</h2>
+1. Define the question and the outcome you want to observe.
+2. Compare the relevant social theories and the evidence behind them.
+3. Set up the agents, networks, context and the event or policy modules.
+4. Run contrasting scenarios and sensitivity analyses.
+5. Show which results depend on which assumptions, what the evidence supports, and what stays uncertain.
 
-If you are writing a funding proposal, we can be named as a partner for a work-package-sized study. A fixed price gives you a cost line you can state in advance.
+**What you receive**
 
-{% placeholder "work-bid" %}Draft. What we need from you (the question, available data, timeline, funder rules) and what we provide, to be written with the partner.{% endplaceholder %}
+- A documented model, described in a standard format (ODD).
+- An evidence map: each mechanism linked to the study behind it.
+- Scenario and sensitivity results.
+- A diagram of the mechanisms.
+- A statement of the model’s limits.
+- A plain-language synthesis and a report.
 
-{% placeholder "work-partner-kit" %}A one-page partner kit with ready-to-paste proposal text will go here. Not written yet.{% endplaceholder %}
+The two models on the [models page](/models/) are the frameworks we start from.
+
+**What we promise, and what we do not**
+
+- We promise documented assumptions, sensitivity analyses, reproducible software, and a clear statement of what is supported by evidence and what is not.
+- We do not promise forecasts, calibrated predictions without suitable data, or that a proposal will be funded.
+
+{% placeholder "work-ip", "To confirm" %}Terms for code, data and intellectual property are not decided yet.{% endplaceholder %}
+
+<h2 id="bid">In a research proposal</h2>
+
+{% placeholder "work-bid", "Draft, to confirm" %}Explore collaboration on research proposals. We contribute at our own risk while a proposal is being prepared, and roles and budgets depend on funding and agreement.{% endplaceholder %}
+
+If you are writing a proposal, we can supply:
+
+- a description of the modelling work package;
+- text on the method, its assumptions and its evidence status;
+- a named modelling contribution to the project.
+
+To prepare this we need from you: the research question, the data you expect to have, the timeline and the funder’s rules.
+
+{% placeholder "work-partner-kit", "To follow" %}A one-page partner kit will go here: a short profile, a template for the modelling work package, text on assumptions and evidence status, and the list of deliverables. Not written yet.{% endplaceholder %}
 
 ## Get in touch
+
+When you contact us, it helps to say:
+
+- your question;
+- your institution;
+- the decision or question the results should support;
+- the data you have;
+- your timing.
 
 See the [contact page](/contact/).
