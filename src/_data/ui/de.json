@@ -1,6 +1,6 @@
 {
   "siteName": "de-escalation",
-  "tagline": "Platzhalter: deutscher Text folgt.",
+  "tagline": "Sozialsimulation für Forschung und Politik.",
   "skipToContent": "Zum Inhalt springen",
   "languageName": "Deutsch",
   "switchLanguage": "Sprache",
@@ -19,5 +19,7 @@
   },
   "mainNav": "Hauptnavigation",
   "homeLink": "de-escalation, Startseite",
-  "germanStub": "Platzhalter: Deutscher Text folgt. English version available."
+  "germanStub": "Übersetzung noch nicht von einer Person mit Deutsch als Muttersprache geprüft. English version available.",
+  "allLabels": "Alle Labels",
+  "newTab": "öffnet in neuem Tab"
 }

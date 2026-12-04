@@ -1,17 +1,36 @@
 {
-  "simulated": {
-    "label": "Simulated",
-    "symbol": "◆",
-    "meaning": "A result from our own simulation. Unpublished, not peer reviewed, not calibrated to real-world data."
+  "en": {
+    "simulated": {
+      "label": "Simulated",
+      "symbol": "◆",
+      "meaning": "A result from our own simulation. Unpublished, not peer reviewed, not calibrated to real-world data."
+    },
+    "conceptual": {
+      "label": "Conceptual",
+      "symbol": "○",
+      "meaning": "A model design that is not yet implemented."
+    },
+    "sourced": {
+      "label": "Sourced",
+      "symbol": "▪",
+      "meaning": "A mechanism or design choice that rests on cited published research. It informs the model; it does not validate it."
+    }
   },
-  "conceptual": {
-    "label": "Conceptual",
-    "symbol": "○",
-    "meaning": "A model design that is not yet implemented."
-  },
-  "sourced": {
-    "label": "Sourced",
-    "symbol": "▪",
-    "meaning": "A mechanism or design choice that rests on cited published research. It informs the model; it does not validate it."
+  "de": {
+    "simulated": {
+      "label": "Simuliert",
+      "symbol": "◆",
+      "meaning": "Ein Ergebnis aus unserer eigenen Simulation. Unveröffentlicht, nicht begutachtet, nicht an reale Daten kalibriert."
+    },
+    "conceptual": {
+      "label": "Konzeptionell",
+      "symbol": "○",
+      "meaning": "Ein Modellentwurf, der noch nicht umgesetzt ist."
+    },
+    "sourced": {
+      "label": "Quellenbasiert",
+      "symbol": "▪",
+      "meaning": "Ein Mechanismus oder eine Entwurfsentscheidung, die auf zitierter, veröffentlichter Forschung beruht. Sie fließt in das Modell ein, belegt es aber nicht."
+    }
   }
 }

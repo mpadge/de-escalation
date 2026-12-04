@@ -5,7 +5,7 @@ We show write-ups: findings and plain-language syntheses. We do not publish our 
 
 <p id="labels">Every result and model on this site has one of three labels. On any page, hover over, focus or tap a label to see what it means.</p>
 
-{% for key, st in status -%}
+{% for key, st in status[lang] -%}
 - {% status key, "plain" %} {{ st.meaning }}
 {% endfor %}
 

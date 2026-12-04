@@ -18,7 +18,7 @@ Every piece of text on the site that is not final. Each `id` matches a
 | `contact-route` | Contact (`contact.md`) | "Details to follow": no contact address, form or email yet | Decide the contact route (address or EU-hosted form) before the site is public | Owner |
 | `impressum-legal` | Impressum (`impressum.md`) | Legal notice fields | Legal form, address, registration, VAT, responsible person (SS-11, SS-12) | Owner, partner |
 | `privacy-legal` | Privacy (`privacy.md`) | Full privacy notice | Hosting details, data-request contact, legal check (SS-12) | Owner |
-| `de-stub` | Every `de` page (`de/*.md`) | German text to follow | German translation of all pages and strings | Owner, partner |
+| `de-stub` | Every `de` page (`de/*.md`) | Notice: German text translated by Claude, not yet checked by a German speaker | Check by a German speaker; then remove from each page | Owner, partner |
 
 ## Draft wording that is not marked on the site
 
@@ -41,8 +41,10 @@ Written from the notes, shown as normal text. Please confirm.
   approved the wording, the partner confirms it.
 - Privacy page: "sets no cookies and uses no analytics, trackers or external
   fonts or scripts". True of the build; not legally checked.
-- German interface strings in `_data/ui/de.json` (navigation, footer): written by Claude,
-  not yet checked by a German speaker.
+- All German text: pages in `src/de/`, interface strings in `_data/ui/de.json`,
+  German status labels and meanings in `_data/status.json`, German diagrams
+  (`model-*-de.svg`). Written by Claude, not yet checked by a German speaker.
+  The figure images keep English labels (noted in their captions).
 
 ## Not on the site yet (open decisions)
 

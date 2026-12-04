@@ -3,6 +3,11 @@ import markdownIt from "markdown-it";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Interface strings used inside shortcodes.
+const UI = Object.fromEntries(
+  ["en", "de"].map((l) => [l, JSON.parse(readFileSync(`src/_data/ui/${l}.json`, "utf8"))]),
+);
+
 const md = markdownIt({ html: true, typographer: false });
 // Shortcode output goes into Markdown pages, so keep it on one line: a blank
 // line would end the HTML block and Markdown would mangle the rest.
@@ -45,19 +50,20 @@ export default function (eleventyConfig) {
     oneLine(`<div class="mt-6 grid gap-4 md:grid-cols-2">${content}</div>`),
   );
   // With a link, the whole card is clickable (the link's ::after covers the card).
-  eleventyConfig.addPairedShortcode("card", (content, title, href) =>
+  eleventyConfig.addPairedShortcode("card", function (content, title, href) {
+    return
     oneLine(
       `<article class="rounded border border-rule p-5${href ? " relative focus-within:outline focus-within:outline-2 focus-within:outline-accent" : ""}">` +
         `<h3 class="text-lg font-semibold">` +
         (href
           ? /^https?:/.test(href)
             ? // External: new tab, no opener or referrer; screen readers are told.
-              `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0">${esc(title)}<span class="sr-only"> (opens in a new tab)</span></a>`
+              `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0">${esc(title)}<span class="sr-only"> (${esc(UI[this.page?.url?.startsWith("/de/") ? "de" : "en"].newTab)})</span></a>`
             : `<a href="${esc(href)}" class="after:absolute after:inset-0">${esc(title)}</a>`
           : esc(title)) +
         `</h3><div class="mt-2 space-y-2 text-muted">${md.render(content.trim())}</div></article>`,
-    ),
-  );
+    );
+  });
 
   // Status pill: how far a result or model can be trusted. The wording lives in
   // src/_data/status.json (label, symbol, meaning). Colour is never the only
@@ -65,7 +71,7 @@ export default function (eleventyConfig) {
   //   {% status "simulated" %}          pill with an explanatory panel
   //   {% status "simulated", "plain" %} pill only (used in the legend)
   // Static class names only: Tailwind finds classes by scanning this file.
-  const STATUS = JSON.parse(readFileSync("src/_data/status.json", "utf8"));
+  const STATUS = JSON.parse(readFileSync("src/_data/status.json", "utf8")); // { en: {...}, de: {...} }
   const STATUS_CLASSES = {
     simulated: "border-solid bg-status-simulated-bg text-status-simulated-fg border-status-simulated-fg",
     conceptual: "border-dashed bg-status-conceptual-bg text-status-conceptual-fg border-status-conceptual-fg",
@@ -75,20 +81,21 @@ export default function (eleventyConfig) {
   const statusCount = new Map(); // ids must be unique per page
   eleventyConfig.on("eleventy.before", () => statusCount.clear());
   eleventyConfig.addShortcode("status", function (name, mode) {
-    const st = STATUS[name];
+    const url = this.page?.url ?? "";
+    const L = url.startsWith("/de/") ? "de" : "en";
+    const st = STATUS[L][name];
     if (!st) throw new Error(`status: unknown label "${name}"`);
     const inner = `<span aria-hidden="true">${st.symbol}</span> ${esc(st.label)}`;
     if (mode === "plain") {
       return `<span class="inline-block ${PILL} ${STATUS_CLASSES[name]}">${inner}</span>`;
     }
-    const url = this.page?.url ?? "";
     const n = (statusCount.get(url) ?? 0) + 1;
     statusCount.set(url, n);
     const id = `status-${name}-${n}`;
-    const lang = url.startsWith("/de/") ? "/de" : "";
+    const lang = L === "de" ? "/de" : "";
     const more = /\/evidence\/$/.test(url)
       ? ""
-      : ` <a href="${lang}/evidence/#labels">All labels</a>`;
+      : ` <a href="${lang}/evidence/#labels">${esc(UI[L].allLabels)}</a>`;
     return oneLine(
       `<span class="status-wrap">` +
         `<button type="button" class="${PILL} ${STATUS_CLASSES[name]} cursor-pointer" ` +
