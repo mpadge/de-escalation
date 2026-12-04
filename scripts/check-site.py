@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 PREFIX = "/de-escalation/"
+LINK_HOSTS = {"doi.org", "pubmed.ncbi.nlm.nih.gov"}  # outbound reference links only
 
 class P(HTMLParser):
     def __init__(s):
@@ -39,6 +40,12 @@ for f, p in pages.items():
         errors.append(f"{rel}: skip link or #main missing")
     for t, k, v in p.links:
         u = urlparse(v)
+        # Figures are inlined as data URIs so they are encrypted with the page.
+        if t == "img" and k == "src" and re.match(r"data:image/(png|svg\+xml);base64,", v):
+            continue
+        # Reference links to DOIs are plain links, not requests made by the page.
+        if t == "a" and k == "href" and u.scheme == "https" and u.hostname in LINK_HOSTS:
+            continue
         if u.scheme or v.startswith("//"):
             errors.append(f"{rel}: external {k}={v}"); continue
         if v.startswith("#"):

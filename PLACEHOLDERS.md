@@ -8,21 +8,21 @@ Every piece of text on the site that is not final. Each `id` matches a
 
 | id | Page (file) | What it is | Needed | Supplier |
 |---|---|---|---|---|
-| `home-problem` | Home (`index.md`) | Draft problem statement, from `ss-03` section 2 | Agreed problem statement (SS-20) | Partner |
+| `home-problem` | Home (`index.md`) | Draft problem statement, from the shared docs (problem statement) | Agreed problem statement (SS-20) | Partner |
 | `home-steps` | Home | Draft four study stages | Confirm or change the stages | Partner, owner |
 | `home-evidence-teaser` | Home | One-sentence teaser for the escalation study | Sentence, once the write-up exists (SS-08) | Owner |
 | `models-shock-types` | Models (`models.md`) | Climate shock types undecided | Decision: parameterised or 2 to 3 types | Partner |
 | `models-fit` | Models | How "de-escalation" fits the climate model | Answer; may change the site framing | Partner |
 | `models-diagram` | Models | Model diagrams, partner sketches | Sketches (SS-20), then diagrams | Partner |
-| `evidence-escalation` | Evidence (`evidence.md`) | General summary of the `escalation` study | Public write-up of findings, no code (SS-08) | Owner |
-| `evidence-models` | Evidence | Evidence for the two models | Later, after SS-18 and SS-19 | Owner, partner |
+| `evidence-escalation` | Evidence (`evidence.md`) | Draft mechanics demonstration of the `escalation` study, from the unpublished synthesis | Owner confirms every claim and number; decision on release (SS-08) | Owner |
+| `evidence-models` | Evidence | Draft reference selection for the two models | Confirm the selection | Owner, partner |
 | `work-stages` | Work with us (`work-with-us.md`) | Draft study stages | Confirm stages | Owner, partner |
 | `work-scope-price` | Work with us | No prices for now; scope and terms agreed per project | Neutral route descriptions (SS-07) | Owner, partner |
 | `work-ip` | Work with us | Code, data and IP terms | Decision on terms | Owner, partner |
 | `starter-a` | Models | Starter illustration for model 1 (one of: electoral choices and norms; network diffusion; macro crisis scenarios) | Choice and wording | Partner |
 | `work-bid` | Work with us | "In your bid": what we need, what we provide | Text for grant writers | Owner, partner |
 | `work-partner-kit` | Work with us | One-page partner kit with proposal text | Write the kit | Owner, partner |
-| `about-why` | About (`about.md`) | Draft "why this pairing", from `ss-03` | Confirm wording | Partner |
+| `about-why` | About (`about.md`) | Draft "why this pairing", from the shared docs | Confirm wording | Partner |
 | `about-bios` | About | Role descriptions, affiliations, legal details | Text; names only if decided to name | Owner, partner |
 | `contact-route` | Contact (`contact.md`) | "Contact route to follow" | Neutral statements for now; no address, form or email | Owner |
 | `impressum-legal` | Impressum (`impressum.md`) | Legal notice fields | Legal form, address, registration, VAT, responsible person (SS-11, SS-12) | Owner, partner |
@@ -34,7 +34,7 @@ Every piece of text on the site that is not final. Each `id` matches a
 Written from the notes, shown as normal text. Please confirm.
 
 - Tagline "Social simulation for research and policy." (`_data/ui/en.json`;
-  from the tagline idea in `ss-03` section 5.)
+  kept from the earlier notes.)
 - Home model cards: "how beliefs and willingness to change move between
   individuals, groups and society".
 - Models page: "It asks how escalation and de-escalation arise from what
