@@ -17,5 +17,56 @@
 {{ content | safe }}
 </main>
 {% include "partials/footer.njk" %}
+<script>
+(function () {
+  var M = 8;
+  function wraps() { return document.querySelectorAll(".status-wrap"); }
+  function closeAll(except) {
+    wraps().forEach(function (w) {
+      if (w === except) return;
+      w.removeAttribute("data-open");
+      var b = w.querySelector("button");
+      b.setAttribute("aria-expanded", "false");
+      if (document.activeElement === b) b.blur();
+    });
+  }
+  // Keep the panel inside the viewport.
+  function place(w) {
+    var p = w.querySelector(".status-panel");
+    p.style.left = "0px";
+    var r = p.getBoundingClientRect(), vw = document.documentElement.clientWidth, shift = 0;
+    if (r.right > vw - M) shift = vw - M - r.right;
+    if (r.left + shift < M) shift = M - r.left;
+    p.style.left = shift + "px";
+  }
+  document.addEventListener("mouseover", function (e) {
+    var w = e.target.closest && e.target.closest(".status-wrap");
+    if (w) place(w);
+  });
+  document.addEventListener("focusin", function (e) {
+    var w = e.target.closest && e.target.closest(".status-wrap");
+    if (w) place(w);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".status-wrap > button");
+    var w = b && b.parentNode;
+    if (!w) { closeAll(); return; }
+    var open = w.hasAttribute("data-open");
+    closeAll(w);
+    if (open) {
+      w.removeAttribute("data-open");
+      b.setAttribute("aria-expanded", "false");
+      b.blur();
+    } else {
+      w.setAttribute("data-open", "");
+      b.setAttribute("aria-expanded", "true");
+      place(w); // after opening: a hidden panel has no size to measure
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAll();
+  });
+})();
+</script>
 </body>
 </html>

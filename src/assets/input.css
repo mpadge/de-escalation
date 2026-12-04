@@ -97,3 +97,46 @@ a {
 .content article h3 {
   margin-top: 0;
 }
+
+/* Status pills: explanatory panel on hover, focus and click (script in layout.njk).
+   Without script, hover and focus still work. */
+.status-wrap {
+  position: relative;
+  display: inline-block;
+}
+.status-panel {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 20;
+  padding-top: 0.25rem;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 1rem));
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  color: var(--foreground);
+}
+.status-wrap:hover .status-panel,
+.status-wrap:focus-within .status-panel,
+.status-wrap[data-open] .status-panel {
+  display: block;
+}
+.status-panel-box {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+@media print {
+  .status-panel {
+    display: none !important;
+  }
+}

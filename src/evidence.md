@@ -3,11 +3,11 @@ title: Evidence
 ---
 We show write-ups: findings and plain-language syntheses. We do not publish our code.
 
-Every result and model on this site has one of three labels:
+<p id="labels">Every result and model on this site has one of three labels. On any page, hover over, focus or tap a label to see what it means.</p>
 
-- {% status "simulated" %} A result from our own simulation. Unpublished, not peer reviewed, not calibrated to real-world data.
-- {% status "conceptual" %} A model design that is not yet implemented.
-- {% status "sourced" %} A mechanism or design choice that rests on cited published research. It informs the model; it does not validate it.
+{% for key, st in status -%}
+- {% status key, "plain" %} {{ st.meaning }}
+{% endfor %}
 
 <h2 id="escalation">Escalation: a mechanics demonstration {% status "simulated" %}</h2>
 

@@ -11,11 +11,12 @@ LINK_HOSTS = {"doi.org", "pubmed.ncbi.nlm.nih.gov"}  # outbound reference links 
 
 class P(HTMLParser):
     def __init__(s):
-        super().__init__(); s.tags = []; s.links = []; s.ids = set(); s.lang = None
+        super().__init__(); s.tags = []; s.links = []; s.ids = set(); s.idlist = []; s.controls = []; s.lang = None
     def handle_starttag(s, t, a):
         d = dict(a); s.tags.append(t)
         if t == "html": s.lang = d.get("lang")
-        if "id" in d: s.ids.add(d["id"])
+        if "id" in d: s.ids.add(d["id"]); s.idlist.append(d["id"])
+        if "aria-controls" in d: s.controls.append(d["aria-controls"])
         for k in ("href", "src", "action", "data", "poster"):
             if k in d: s.links.append((t, k, d[k]))
 
@@ -34,6 +35,10 @@ for f, p in pages.items():
     rel = f.relative_to(root)
     is404 = rel.name == "404.html"
     if not p.lang: errors.append(f"{rel}: no lang")
+    for i in sorted({i for i in p.idlist if p.idlist.count(i) > 1}):
+        errors.append(f"{rel}: duplicate id {i}")
+    for c in p.controls:
+        if c not in p.ids: errors.append(f"{rel}: aria-controls points to missing id {c}")
     if p.tags.count("h1") != 1: errors.append(f"{rel}: {p.tags.count('h1')} h1")
     if p.tags.count("main") != 1: errors.append(f"{rel}: {p.tags.count('main')} main")
     if not is404 and ("main" not in p.ids or ("a", "href", "#main") not in p.links):

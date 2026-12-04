@@ -1,0 +1,17 @@
+{
+  "simulated": {
+    "label": "Simulated",
+    "symbol": "◆",
+    "meaning": "A result from our own simulation. Unpublished, not peer reviewed, not calibrated to real-world data."
+  },
+  "conceptual": {
+    "label": "Conceptual",
+    "symbol": "○",
+    "meaning": "A model design that is not yet implemented."
+  },
+  "sourced": {
+    "label": "Sourced",
+    "symbol": "▪",
+    "meaning": "A mechanism or design choice that rests on cited published research. It informs the model; it does not validate it."
+  }
+}

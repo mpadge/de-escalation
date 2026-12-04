@@ -52,20 +52,42 @@ export default function (eleventyConfig) {
     ),
   );
 
-  // Status pill: how far a result or model can be trusted. {% status "simulated" %}
-  // Colour is never the only cue: the word, a symbol and the border style differ.
+  // Status pill: how far a result or model can be trusted. The wording lives in
+  // src/_data/status.json (label, symbol, meaning). Colour is never the only
+  // cue: the word, a symbol and the border style differ.
+  //   {% status "simulated" %}          pill with an explanatory panel
+  //   {% status "simulated", "plain" %} pill only (used in the legend)
   // Static class names only: Tailwind finds classes by scanning this file.
-  const STATUS = {
-    simulated: ["Simulated", "\u25c6", "border-solid bg-status-simulated-bg text-status-simulated-fg border-status-simulated-fg"],
-    conceptual: ["Conceptual", "\u25cb", "border-dashed bg-status-conceptual-bg text-status-conceptual-fg border-status-conceptual-fg"],
-    sourced: ["Sourced", "\u25aa", "border-dotted bg-status-sourced-bg text-status-sourced-fg border-status-sourced-fg"],
+  const STATUS = JSON.parse(readFileSync("src/_data/status.json", "utf8"));
+  const STATUS_CLASSES = {
+    simulated: "border-solid bg-status-simulated-bg text-status-simulated-fg border-status-simulated-fg",
+    conceptual: "border-dashed bg-status-conceptual-bg text-status-conceptual-fg border-status-conceptual-fg",
+    sourced: "border-dotted bg-status-sourced-bg text-status-sourced-fg border-status-sourced-fg",
   };
-  eleventyConfig.addShortcode("status", (name) => {
-    if (!STATUS[name]) throw new Error(`status: unknown label "${name}"`);
-    const [label, symbol, classes] = STATUS[name];
+  const PILL = "rounded-full border-2 px-2 py-0.5 align-middle text-xs font-semibold uppercase tracking-wide whitespace-nowrap";
+  const statusCount = new Map(); // ids must be unique per page
+  eleventyConfig.on("eleventy.before", () => statusCount.clear());
+  eleventyConfig.addShortcode("status", function (name, mode) {
+    const st = STATUS[name];
+    if (!st) throw new Error(`status: unknown label "${name}"`);
+    const inner = `<span aria-hidden="true">${st.symbol}</span> ${esc(st.label)}`;
+    if (mode === "plain") {
+      return `<span class="inline-block ${PILL} ${STATUS_CLASSES[name]}">${inner}</span>`;
+    }
+    const url = this.page?.url ?? "";
+    const n = (statusCount.get(url) ?? 0) + 1;
+    statusCount.set(url, n);
+    const id = `status-${name}-${n}`;
+    const lang = url.startsWith("/de/") ? "/de" : "";
+    const more = /\/evidence\/$/.test(url)
+      ? ""
+      : ` <a href="${lang}/evidence/#labels">All labels</a>`;
     return oneLine(
-      `<span class="inline-block whitespace-nowrap rounded-full border-2 px-2 align-middle text-xs font-semibold uppercase tracking-wide ${classes}">` +
-        `<span aria-hidden="true">${symbol}</span> ${label}</span>`,
+      `<span class="status-wrap">` +
+        `<button type="button" class="${PILL} ${STATUS_CLASSES[name]} cursor-pointer" ` +
+        `aria-expanded="false" aria-controls="${id}" aria-describedby="${id}">${inner}</button>` +
+        `<span id="${id}" class="status-panel"><span class="status-panel-box">` +
+        `<strong>${esc(st.label)}.</strong> ${esc(st.meaning)}${more}</span></span></span>`,
     );
   });
 
