@@ -35,6 +35,8 @@ for f, p in pages.items():
     rel = f.relative_to(root)
     is404 = rel.name == "404.html"
     if not p.lang: errors.append(f"{rel}: no lang")
+    if re.search(r"undefined|\[object Object\]", f.read_text()):
+        errors.append(f"{rel}: stray 'undefined' or '[object Object]' in output (a shortcode returned nothing?)")
     for i in sorted({i for i in p.idlist if p.idlist.count(i) > 1}):
         errors.append(f"{rel}: duplicate id {i}")
     for c in p.controls:

@@ -1,17 +1,22 @@
 {%- set prefix = "" if lang == site.defaultLocale else "/" + lang -%}
 <header class="site-header border-b border-rule">
-  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-2 sm:gap-y-3 sm:py-4">
+  <div class="site-header-bar mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-2 sm:py-4">
     <a href="{{ prefix }}/" aria-label="{{ t.homeLink }}" class="text-lg font-semibold no-underline">{{ t.siteName }}</a>
-    {#- Wraps onto several lines on narrow screens instead of a menu button. #}
-    <nav aria-label="{{ t.mainNav }}">
-      <ul class="flex flex-wrap gap-x-5 gap-y-1">
-        {%- for item in site.nav %}
-        {%- set url = prefix + item.path if item.path != "/" else (prefix + "/") %}
-        {%- set current = (page.url == url) if item.path == "/" else page.url.startsWith(url) %}
-        <li><a href="{{ url }}"{% if current %} aria-current="page" class="font-semibold underline"{% else %} class="no-underline hover:underline"{% endif %}>{{ t.nav[item.key] }}</a></li>
-        {%- endfor %}
-      </ul>
-    </nav>
-    {% include "partials/language-switch.njk" %}
+    {#- Narrow screens with JavaScript: title and this button only; the menu opens below. Without JavaScript the menu simply wraps under the title. #}
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="{{ t.menu }}">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="icon-bars" d="M4 6h16M4 12h16M4 18h16"/><path class="icon-close" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="site-menu" class="site-menu">
+      <nav aria-label="{{ t.mainNav }}">
+        <ul class="site-nav">
+          {%- for item in site.nav %}
+          {%- set url = prefix + item.path if item.path != "/" else (prefix + "/") %}
+          {%- set current = (page.url == url) if item.path == "/" else page.url.startsWith(url) %}
+          <li><a href="{{ url }}"{% if current %} aria-current="page" class="font-semibold underline"{% else %} class="no-underline hover:underline"{% endif %}>{{ t.nav[item.key] }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      {% include "partials/language-switch.njk" %}
+    </div>
   </div>
 </header>

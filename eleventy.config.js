@@ -51,8 +51,7 @@ export default function (eleventyConfig) {
   );
   // With a link, the whole card is clickable (the link's ::after covers the card).
   eleventyConfig.addPairedShortcode("card", function (content, title, href) {
-    return
-    oneLine(
+    return oneLine(
       `<article class="rounded border border-rule p-5${href ? " relative focus-within:outline focus-within:outline-2 focus-within:outline-accent" : ""}">` +
         `<h3 class="text-lg font-semibold">` +
         (href

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title == t.siteName %}{{ t.siteName }}{% else %}{{ title }} | {{ t.siteName }}{% endif %}</title>
 <meta name="description" content="{{ t.tagline }}">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -67,6 +68,38 @@
     if (e.key === "Escape") closeAll();
   });
 
+  // Menu button (narrow screens) and language menu: open/close, Escape returns
+  // focus to the button, a click outside closes, choosing a link closes.
+  var menus = [
+    { btn: ".nav-toggle", box: ".site-menu" },
+    { btn: ".lang-toggle", box: ".lang-switch" }
+  ].map(function (m) {
+    return { b: document.querySelector(m.btn), box: document.querySelector(m.box) };
+  }).filter(function (m) { return m.b && m.box; });
+  function setMenu(m, open) {
+    if (open) m.box.setAttribute("data-open", ""); else m.box.removeAttribute("data-open");
+    m.b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  menus.forEach(function (m) {
+    m.b.addEventListener("click", function () { setMenu(m, !m.box.hasAttribute("data-open")); });
+    m.box.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) setMenu(m, false);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    menus.forEach(function (m) {
+      if (m.box.hasAttribute("data-open") && !m.box.contains(e.target) && !m.b.contains(e.target)) setMenu(m, false);
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    // Close the innermost open menu first (language menu inside the mobile menu).
+    for (var i = menus.length - 1; i >= 0; i--) {
+      if (menus[i].box.hasAttribute("data-open")) { setMenu(menus[i], false); menus[i].b.focus(); return; }
+    }
+  });
+  function menuOpen() { return menus.some(function (m) { return m.box.hasAttribute("data-open"); }); }
+
   // Header: hide on scroll down, show on any scroll up, always show at the top.
   var header = document.querySelector(".site-header");
   if (header) {
@@ -77,7 +110,7 @@
     var show = function () { header.classList.remove("is-hidden"); };
     var update = function () {
       var y = Math.max(window.scrollY, 0), dy = y - last;
-      if (y <= header.offsetHeight) show();
+      if (y <= header.offsetHeight || menuOpen()) show();
       else if (dy > 4) header.classList.add("is-hidden");
       else if (dy < -2) show();
       last = y;
