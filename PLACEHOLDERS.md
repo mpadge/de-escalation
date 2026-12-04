@@ -17,12 +17,14 @@ Every piece of text on the site that is not final. Each `id` matches a
 | `evidence-escalation` | Evidence (`evidence.md`) | General summary of the `escalation` study | Public write-up of findings, no code (SS-08) | Owner |
 | `evidence-models` | Evidence | Evidence for the two models | Later, after SS-18 and SS-19 | Owner, partner |
 | `work-stages` | Work with us (`work-with-us.md`) | Draft study stages | Confirm stages | Owner, partner |
-| `work-scope-price` | Work with us | No price or scope information | Scope and price approach (SS-07) | Owner, partner |
+| `work-scope-price` | Work with us | No prices for now; scope and terms agreed per project | Neutral route descriptions (SS-07) | Owner, partner |
+| `work-ip` | Work with us | Code, data and IP terms | Decision on terms | Owner, partner |
+| `starter-a` | Models | Starter illustration for model 1 (one of: electoral choices and norms; network diffusion; macro crisis scenarios) | Choice and wording | Partner |
 | `work-bid` | Work with us | "In your bid": what we need, what we provide | Text for grant writers | Owner, partner |
 | `work-partner-kit` | Work with us | One-page partner kit with proposal text | Write the kit | Owner, partner |
 | `about-why` | About (`about.md`) | Draft "why this pairing", from `ss-03` | Confirm wording | Partner |
 | `about-bios` | About | Role descriptions, affiliations, legal details | Text; names only if decided to name | Owner, partner |
-| `contact-route` | Contact (`contact.md`) | "Contact route to follow" | Decide contact route (address, EU form service) | Owner |
+| `contact-route` | Contact (`contact.md`) | "Contact route to follow" | Neutral statements for now; no address, form or email | Owner |
 | `impressum-legal` | Impressum (`impressum.md`) | Legal notice fields | Legal form, address, registration, VAT, responsible person (SS-11, SS-12) | Owner, partner |
 | `privacy-legal` | Privacy (`privacy.md`) | Full privacy notice | Hosting details, data-request contact, legal check (SS-12) | Owner |
 | `de-stub` | Every `de` page (`de/*.md`) | German text to follow | German translation of all pages and strings | Owner, partner |
@@ -45,6 +47,7 @@ Written from the notes, shown as normal text. Please confirm.
 ## Not on the site yet (open decisions)
 
 - Domain (SS-11): not hard-coded anywhere.
-- Other services beyond the fixed-price study: undecided, not shown.
-- Prices: none shown.
-- Partner names: not used; roles only.
+- Other services beyond the three neutral routes: not shown.
+- Prices: none shown, none planned for now.
+- Partner names: to be used, with short bios and publications, once each
+  person approves their own text (`about-bios`).

@@ -9,6 +9,8 @@ Our main offer is one study, delivered at a fixed price agreed before work start
 
 {% placeholder "work-scope-price" %}Scope and price are set per study. There is no price list yet.{% endplaceholder %}
 
+{% placeholder "work-ip" %}Terms for code, data and intellectual property are not decided yet.{% endplaceholder %}
+
 <h2 id="bid">In your bid</h2>
 
 If you are writing a funding proposal, we can be named as a partner for a work-package-sized study. A fixed price gives you a cost line you can state in advance.

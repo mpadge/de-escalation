@@ -23,6 +23,8 @@ The same micro-meso-macro model, embedded in a higher level: climate. All social
 
 {% placeholder "models-fit" %}How “de-escalation” fits the climate model is still open and is not claimed here.{% endplaceholder %}
 
+{% placeholder "starter-a" %}A starter illustration for model 1 will go here, once chosen.{% endplaceholder %}
+
 ## Status
 
 {% placeholder "models-diagram" %}Model diagrams and the partner’s sketches to follow.{% endplaceholder %}
