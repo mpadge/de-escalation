@@ -1,6 +1,0 @@
-# statichost.eu build config (see site-transfer.md).
-# Node >= 20.9 is required by Next.js 16. Once the first build works, pin an
-# exact tag (e.g. node:22.x.y) as statichost recommends.
-image: node:22
-command: npm ci && npm run build
-public: out
