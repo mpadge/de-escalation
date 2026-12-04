@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-@source "../../site";
+@source "../../src";
 @source "../../eleventy.config.js";
 
 /* Self-hosted font (OFL licence in fonts/). No request to any font service.
