@@ -23,7 +23,7 @@ build: ## Build static site into _site/
 preview: build ## Build, then serve _site/ at http://localhost:8080/de-escalation/
 	npx eleventy --serve --quiet
 
-build-public: ## Build the deployed version (no placeholders, no contact/impressum/privacy) into _site/
+build-public: ## Build the deployed version (no placeholders, no about page) into _site/
 	$(ENGINE) run build:public
 
 preview-public: build-public ## Build the deployed version, then serve _site/ at http://localhost:8080/de-escalation/

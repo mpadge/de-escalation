@@ -2,11 +2,9 @@
 <footer class="mt-12 border-t border-rule text-sm text-muted">
   <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-3 px-4 py-6">
     <p>{% if site.public %}{{ t.footer.prototypePublic }}{% else %}{{ t.footer.prototype }}{% endif %}</p>
-    {%- if not site.public %}
     <ul class="flex gap-5">
       <li><a href="{{ prefix }}/impressum/">{{ t.footer.impressum }}</a></li>
       <li><a href="{{ prefix }}/privacy/">{{ t.footer.privacy }}</a></li>
     </ul>
-    {%- endif %}
   </div>
 </footer>

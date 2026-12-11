@@ -1,9 +1,8 @@
 // Languages and navigation. `en` is the default (served at `/`); `de` is
 // served under `/de/`. Labels live in _data/ui/<lang>.json.
 //
-// SITE_MODE=public builds the deployed version: no placeholders, and no
-// contact, impressum or privacy pages (see eleventy.config.js). Unset = the
-// private preview. Nav entries with `privateOnly` are hidden in public mode.
+// SITE_MODE=public builds the deployed version: no placeholders, and no about
+// page (see eleventy.config.js). Unset = the private preview. Nav entries with `privateOnly` are hidden in public mode.
 const isPublic = process.env.SITE_MODE === "public";
 
 export default {

@@ -17,7 +17,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 // SITE_MODE=public: the deployed version. Pages that are not ready for the
 // public are not built, and placeholders are dropped. Unset = private preview.
 const PUBLIC = process.env.SITE_MODE === "public";
-const PRIVATE_ONLY_PAGES = ["about", "impressum"];
+const PRIVATE_ONLY_PAGES = ["about"];
 
 export default function (eleventyConfig) {
   if (PUBLIC) {

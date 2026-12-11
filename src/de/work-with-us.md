@@ -49,8 +49,6 @@ Wenn Sie einen Antrag schreiben, können wir liefern:
 
 {% placeholder "work-partner-kit", "Folgt" %}Hier folgt ein einseitiges Partnerpaket: ein Kurzprofil, eine Vorlage für das Arbeitspaket Modellierung, Text zu Annahmen und Evidenzstatus sowie die Liste der Ergebnisse. Noch nicht geschrieben.{% endplaceholder %}
 
-{% if not site.public %}
 ## Kontakt aufnehmen
 
 Die [Kontaktseite](/de/contact/) sagt, was Sie uns mitteilen sollten und wie wir antworten.
-{% endif %}

@@ -64,10 +64,8 @@ If you are developing a proposal, we can contribute:
 
 {% placeholder "work-partner-kit", "To follow" %}A one-page partner kit will go here: a short profile, a template for the modelling work package, text on assumptions and evidence status, and the list of deliverables. Not written yet.{% endplaceholder %}
 
-{% if not site.public %}
 ## Get in touch
 
 Interested in scientific consulting, research collaboration or simulation studies?
 
 Visit our [contact page](/contact/) to discuss your research question, project or potential collaboration.
-{% endif %}
