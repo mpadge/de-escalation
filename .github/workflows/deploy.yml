@@ -4,9 +4,11 @@
 # Builds the public version (SITE_MODE=public: no placeholders, no about page).
 name: Deploy
 
+# Automatic deploy on push is switched off until the Impressum is complete
+# (address, contact). Re-enable by restoring the push trigger:
+#   push:
+#     branches: [main]
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
