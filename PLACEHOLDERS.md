@@ -16,7 +16,9 @@ Every piece of text on the site that is not final. Each `id` matches a
 | `about-bios` | About | Alexander's short bio, drafted from the shared docs (Mark's bio and the "why this pairing" text are approved by the owner and no longer marked) | Alexander approves his text and the use of his affiliation | Partner |
 | `about-research` | About | Selected publications and research contexts for both partners | Alexander confirms his list and project names; owner has confirmed his own | Partner |
 | `contact-route` | Contact (`contact.md`) | "Details to follow": no contact address, form or email yet | Decide the contact route (address or EU-hosted form) before the site is public | Owner |
-| `impressum-legal` | Impressum (`impressum.md`) | Legal notice fields | Legal form, address, registration, VAT, responsible person (SS-11, SS-12) | Owner, partner |
+| `impressum-address` | Impressum (`impressum.md`) | Business address (c/o co-working space) | A real, serviceable street address (not a PO box); needed before any commercial use | Owner |
+| `impressum-contact` | Impressum | Role-based email plus a second direct contact | Both; needed before any commercial use | Owner |
+| `impressum-vat` | Impressum | VAT ID | The number, or delete the section | Owner |
 | `privacy-legal` | Privacy (`privacy.md`) | Full privacy notice | Hosting details, data-request contact, legal check (SS-12) | Owner |
 
 ## Draft wording that is not marked on the site
@@ -54,3 +56,12 @@ Written from the notes, shown as normal text. Please confirm.
 - Code, data and IP terms: not stated on the site; undecided.
 - Partner names: to be used, with short bios and publications, once each
   person approves their own text (`about-bios`).
+
+## Interim legal cover (remove once the Impressum is complete)
+
+The site is live without a full Impressum, so it carries a non-commercial
+prototype notice (`interimNotice` in `_data/ui/{en,de}.json`, shown under the
+header by `layout.njk`) and an Impressum "Status of this site" section. Once the
+address and contact are in, remove both and re-check the Work with us and
+Contact pages. The notice reduces the risk; it does not replace an Impressum
+where the site offers services.

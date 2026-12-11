@@ -13,6 +13,7 @@
 <body class="flex min-h-full flex-col">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2">{{ t.skipToContent }}</a>
 {% include "partials/header.njk" %}
+<p data-interim-notice class="border-b border-rule bg-placeholder-bg px-4 py-2 text-center text-sm text-placeholder-fg">{{ t.interimNotice }}</p>
 <main id="main" class="content mx-auto w-full max-w-5xl flex-1 px-4 py-8">
 <h1 class="mb-6 text-3xl font-semibold">{{ title }}</h1>
 {%- if lang == "de" %}
