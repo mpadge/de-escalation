@@ -14,6 +14,7 @@
   },
   "footer": {
     "prototype": "Privater Prototyp. Nicht zur Weitergabe.",
+    "prototypePublic": "Prototyp. Inhalte werden noch ergänzt.",
     "impressum": "Impressum",
     "privacy": "Datenschutz"
   },

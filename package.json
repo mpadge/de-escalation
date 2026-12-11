@@ -6,7 +6,8 @@
     "clean": "rm -rf _site",
     "build:css": "tailwindcss -i src/assets/input.css -o _site/assets/site.css --minify",
     "build": "npm run clean && eleventy && npm run build:css",
-    "dev": "npm run clean && eleventy && (tailwindcss -i src/assets/input.css -o _site/assets/site.css --watch & eleventy --serve --quiet; wait)"
+    "dev": "npm run clean && eleventy && (tailwindcss -i src/assets/input.css -o _site/assets/site.css --watch & eleventy --serve --quiet; wait)",
+    "build:public": "SITE_MODE=public npm run build"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",

@@ -78,7 +78,13 @@ Both models are built from the same replaceable parts: starting population, even
 
 <h2 id="starters">Starter illustrations</h2>
 
+{% if site.public %}
+An example of the kind of question a first model could explore. It is an illustration, not an offer, and it is not implemented.
+{% else %}
 Two examples of the kind of question a first model could explore, one for each model. They are illustrations, not offers, and neither is implemented.
+{% endif %}
 
 - **Climate adaptation:** one municipality, one heatwave and one adaptation policy. We would compare an event without a policy; fair and unfair sharing of costs; accurate and mistaken beliefs about what others think; and high and low personal and collective efficacy. Support, backlash and no change are all allowed.
+{%- if not site.public %}
 - **Escalation, de-escalation and democratic change:** {% placeholder "starter-a" %}A starter illustration for model 1 will go here, once chosen.{% endplaceholder %}
+{%- endif %}

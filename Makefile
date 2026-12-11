@@ -1,4 +1,4 @@
-.PHONY: all help install dev serve build preview check check-site outdated update
+.PHONY: all help install dev serve build build-public preview preview-public check check-site outdated update
 
 ENGINE=npm
 
@@ -22,6 +22,12 @@ build: ## Build static site into _site/
 
 preview: build ## Build, then serve _site/ at http://localhost:8080/de-escalation/
 	npx eleventy --serve --quiet
+
+build-public: ## Build the deployed version (no placeholders, no contact/impressum/privacy) into _site/
+	$(ENGINE) run build:public
+
+preview-public: build-public ## Build the deployed version, then serve _site/ at http://localhost:8080/de-escalation/
+	SITE_MODE=public npx eleventy --serve --quiet
 
 check: ## Check that PLACEHOLDERS.md matches the placeholders in src/
 	./scripts/check-placeholders.sh

@@ -80,7 +80,13 @@ Beide Modelle bestehen aus denselben austauschbaren Bausteinen: Ausgangspopulati
 
 <h2 id="starters">Beispielhafte Einstiegsfragen</h2>
 
+{% if site.public %}
+Ein Beispiel für die Art von Frage, die ein erstes Modell untersuchen könnte. Es ist eine Veranschaulichung, kein Angebot, und nicht umgesetzt.
+{% else %}
 Zwei Beispiele für die Art von Frage, die ein erstes Modell untersuchen könnte, eines für jedes Modell. Es sind Veranschaulichungen, keine Angebote, und keines ist umgesetzt.
+{% endif %}
 
 - **Klimaanpassung:** eine Kommune, eine Hitzewelle und eine Anpassungsmaßnahme. Wir würden ein Ereignis ohne Maßnahme vergleichen; gerechte und ungerechte Kostenverteilung; zutreffende und falsche Annahmen darüber, was andere denken; sowie hohe und niedrige persönliche und kollektive Wirksamkeit. Unterstützung, Gegenreaktion und keine Veränderung sind alle zugelassen.
+{%- if not site.public %}
 - **Eskalation, Deeskalation und demokratischer Wandel:** {% placeholder "starter-a", "Zu klären" %}Hier folgt eine Einstiegsfrage für Modell 1, sobald sie ausgewählt ist.{% endplaceholder %}
+{%- endif %}

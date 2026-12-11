@@ -14,7 +14,19 @@ const md = markdownIt({ html: true, typographer: false });
 const oneLine = (html) => html.replace(/\s*\n\s*/g, "");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+// SITE_MODE=public: the deployed version. Pages that are not ready for the
+// public are not built, and placeholders are dropped. Unset = private preview.
+const PUBLIC = process.env.SITE_MODE === "public";
+const PRIVATE_ONLY_PAGES = ["about", "impressum"];
+
 export default function (eleventyConfig) {
+  if (PUBLIC) {
+    for (const p of PRIVATE_ONLY_PAGES) {
+      eleventyConfig.ignores.add(`src/${p}.md`);
+      eleventyConfig.ignores.add(`src/de/${p}.md`);
+    }
+  }
+
   eleventyConfig.setLibrary("md", md);
 
   // Prefixes every root-relative href/src with `pathPrefix` (below). When a
@@ -37,8 +49,9 @@ export default function (eleventyConfig) {
 
   // Visible marker for text that is not final. Every id must be listed in
   // PLACEHOLDERS.md.  {% placeholder "id", "Label" %}text{% endplaceholder %}
+  // In public mode it outputs nothing.
   eleventyConfig.addPairedShortcode("placeholder", (content, id, label = "Placeholder") =>
-    oneLine(
+    PUBLIC ? "" : oneLine(
       `<span data-placeholder="${esc(id)}" class="rounded bg-placeholder-bg px-1 text-placeholder-fg">` +
         `<strong class="font-semibold">${esc(label)}:</strong> ${md.renderInline(content.trim())}</span>`,
     ),
