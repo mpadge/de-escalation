@@ -1,8 +1,6 @@
 ---
 title: Über uns
 ---
-{% placeholder "de-stub", "Platzhalter" %}{{ ui.de.germanStub }}{% endplaceholder %}
-
 de-escalation ist eine kleine Beratung, die maßgeschneiderte Modelle zur Simulation sozialer Prozesse entwickelt. Sie wird von zwei Partnern geführt: einem Soziologen und einem Entwickler von Forschungssoftware.
 
 Soziologinnen und Soziologen verstehen die Mechanismen, bauen aber selten die Software; Entwickelnde bauen die Software, kennen aber selten die Mechanismen. Wir verbinden sozialwissenschaftliche Expertise mit wissenschaftlicher Softwareentwicklung: explizite Theorie, dokumentierte Evidenz, benannte Unsicherheit, konkurrierende Annahmen, reproduzierbare Software und Fachwissen, damit wir für jeden Mechanismus einstehen können.

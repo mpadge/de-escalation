@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Check the built site in _site/: no external requests, one h1 and one main,
-skip link, lang, no broken internal links. Usage: scripts/check-site.py [dir]"""
+skip link, lang, no broken internal links.
+Usage: scripts/check-site.py [--public] [dir]
+--public: also check the deployed version (SITE_MODE=public build): no
+placeholders, no about page or links to it, translation notice on /de/ pages."""
 import sys, re, pathlib
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
-root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
+args = [a for a in sys.argv[1:] if a != "--public"]
+PUBLIC = "--public" in sys.argv[1:]
+root = pathlib.Path(args[0] if args else "_site")
 PREFIX = "/de-escalation/"
 LINK_HOSTS = {"doi.org", "pubmed.ncbi.nlm.nih.gov", "fgz-risc.de", "mpadge.eu"}  # outbound reference links only
 
@@ -65,6 +70,18 @@ for f, p in pages.items():
         if u.fragment and tf.suffix == ".html":
             tp = pages.get(tf)
             if tp and u.fragment not in tp.ids: errors.append(f"{rel}: missing anchor {v}")
+
+if PUBLIC:
+    for f in pages:
+        rel = f.relative_to(root); text = f.read_text()
+        if re.search(r"data-placeholder|Placeholder:|Platzhalter:", text):
+            errors.append(f"{rel}: placeholder in the public build")
+        if re.search(r'href="[^"]*/about/?"', text):
+            errors.append(f"{rel}: link to the about page, which is not public")
+        if rel.parts[0] == "de" and "data-translation-notice" not in text:
+            errors.append(f"{rel}: German page without the translation notice")
+    if (root / "about").exists() or (root / "de" / "about").exists():
+        errors.append("about page was built in the public build")
 
 # External references inside CSS (url(), @import).
 for css in root.rglob("*.css"):

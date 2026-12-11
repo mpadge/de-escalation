@@ -1,8 +1,6 @@
 ---
 title: Evidenz
 ---
-{% placeholder "de-stub", "Platzhalter" %}{{ ui.de.germanStub }}{% endplaceholder %}
-
 Wir zeigen Berichte: Ergebnisse und allgemein verständliche Zusammenfassungen. Unseren Code veröffentlichen wir nicht.
 
 <p id="labels">Jedes Ergebnis und jedes Modell auf dieser Website trägt eines von drei Labels. Auf jeder Seite zeigt das Label seine Bedeutung, wenn Sie mit der Maus darüberfahren, es fokussieren oder antippen.</p>

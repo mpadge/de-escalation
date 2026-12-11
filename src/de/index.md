@@ -1,8 +1,6 @@
 ---
 title: de-escalation
 ---
-{% placeholder "de-stub", "Platzhalter" %}{{ ui.de.germanStub }}{% endplaceholder %}
-
 <p class="text-xl">{{ ui.de.tagline }}</p>
 
 Wir entwickeln, dokumentieren und erklären Simulationsmodelle zu Ihren Forschungsfragen. Gemeinsam mit Ihnen prüfen wir dann, wie die Ergebnisse von Ihren Annahmen abhängen, und finden die einflussreichen Stellschrauben, die das Systemverhalten am stärksten bestimmen.

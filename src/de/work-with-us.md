@@ -1,8 +1,6 @@
 ---
 title: Zusammenarbeit
 ---
-{% placeholder "de-stub", "Platzhalter" %}{{ ui.de.germanStub }}{% endplaceholder %}
-
 Es gibt drei Wege, mit uns zu arbeiten. Keiner ist bevorzugt: Welcher passt, hängt von Ihrer Frage, Ihrer Organisation und Ihrem Budget ab.
 
 {% cards %}

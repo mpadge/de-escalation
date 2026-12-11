@@ -1,4 +1,4 @@
-.PHONY: all help install dev serve build build-public preview preview-public check check-site outdated update
+.PHONY: all help install dev serve build build-public preview preview-public check check-site check-public outdated update
 
 ENGINE=npm
 
@@ -34,6 +34,9 @@ check: ## Check that PLACEHOLDERS.md matches the placeholders in src/
 
 check-site: build ## Build, then check _site/ (links, h1/main, no external requests)
 	python3 -I scripts/check-site.py
+
+check-public: build-public ## Build the deployed version, then check _site/ (also: no placeholders, no about page, German notice)
+	python3 -I scripts/check-site.py --public
 
 outdated: ## Show 'npm outdated' packages
 	$(ENGINE) outdated || true

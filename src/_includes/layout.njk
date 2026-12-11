@@ -15,6 +15,9 @@
 {% include "partials/header.njk" %}
 <main id="main" class="content mx-auto w-full max-w-5xl flex-1 px-4 py-8">
 <h1 class="mb-6 text-3xl font-semibold">{{ title }}</h1>
+{%- if lang == "de" %}
+<p data-translation-notice class="mb-6 rounded border border-rule bg-placeholder-bg px-3 py-2 text-sm text-placeholder-fg">{{ t.germanNotice }} <a href="{{ page.url | localeUrl('en') }}" lang="en" hreflang="en">{{ t.englishVersion }}</a></p>
+{%- endif %}
 {{ content | safe }}
 </main>
 {% include "partials/footer.njk" %}

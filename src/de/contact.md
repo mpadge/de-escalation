@@ -1,8 +1,6 @@
 ---
 title: Kontakt
 ---
-{% placeholder "de-stub", "Platzhalter" %}{{ ui.de.germanStub }}{% endplaceholder %}
-
 {% placeholder "contact-route", "Angaben folgen" %}Wie Sie uns erreichen, wird hier ergänzt. Bis dahin ist dies eine private Vorschau, und es gibt keine öffentliche Kontaktadresse.{% endplaceholder %}
 
 ## Was Sie uns mitteilen sollten

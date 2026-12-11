@@ -1,14 +1,12 @@
 # Build the site, check it, and publish _site/ with GitHub Pages from this one
 # repo (Settings > Pages > Source: "GitHub Actions"). No secrets are needed.
 #
-# Manual runs only for now. Re-enable the push trigger below once the public
-# build flag (tasks.md, stage 2) is in: until then the build still contains
-# placeholders and the contact page.
+# Builds the public version (SITE_MODE=public: no placeholders, no about page).
 name: Deploy
 
 on:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -33,11 +31,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Build
-        run: npm run build
+      - name: Build (public version)
+        run: npm run build:public
 
-      - name: Check site
-        run: python3 -I scripts/check-site.py
+      - name: Check site (public version)
+        run: python3 -I scripts/check-site.py --public
 
       - name: Check placeholders
         run: ./scripts/check-placeholders.sh

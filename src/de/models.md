@@ -1,8 +1,6 @@
 ---
 title: Modelle
 ---
-{% placeholder "de-stub", "Platzhalter" %}{{ ui.de.germanStub }}{% endplaceholder %}
-
 Wir arbeiten mit zwei Modellen. Beide folgen einem Design: eine **Mikroebene** (Individuen), eine **Mesoebene** (Gruppen, Netzwerke und Organisationen) und eine **Makroebene** (Gesellschaft und Institutionen), mit Rückkopplungen dazwischen. Beide sind {% status "conceptual" %}: Sie werden hier beschrieben, aber noch nicht umgesetzt, und wir zeigen keine Ergebnisse dazu.
 
 Die [Eskalationsstudie](/de/evidence/#escalation) ist eine Simulation der Art von Mechanismen, auf denen diese Modelle aufbauen, mit synthetischen Daten. Angewandte, empirisch fundierte Versionen sind geplant.

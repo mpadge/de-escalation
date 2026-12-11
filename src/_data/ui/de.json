@@ -20,7 +20,8 @@
   },
   "mainNav": "Hauptnavigation",
   "homeLink": "de-escalation, Startseite",
-  "germanStub": "Übersetzung noch nicht von einer Person mit Deutsch als Muttersprache geprüft. English version available.",
+  "germanNotice": "Diese Übersetzung wurde von KI erstellt und ist noch nicht geprüft.",
+  "englishVersion": "English version",
   "allLabels": "Alle Labels",
   "newTab": "öffnet in neuem Tab",
   "menu": "Menü"
