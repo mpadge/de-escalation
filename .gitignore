@@ -3,7 +3,6 @@
 
 # build output
 /_site/
-/encrypted/
 
 # misc
 .DS_Store

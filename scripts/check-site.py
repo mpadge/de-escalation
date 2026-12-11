@@ -47,7 +47,7 @@ for f, p in pages.items():
         errors.append(f"{rel}: skip link or #main missing")
     for t, k, v in p.links:
         u = urlparse(v)
-        # Figures are inlined as data URIs so they are encrypted with the page.
+        # Figures are inlined as data URIs (no separate image request).
         if t == "img" and k == "src" and re.match(r"data:image/(png|svg\+xml);base64,", v):
             continue
         # Reference links to DOIs are plain links, not requests made by the page.

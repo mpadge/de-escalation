@@ -6,13 +6,11 @@
     "clean": "rm -rf _site",
     "build:css": "tailwindcss -i src/assets/input.css -o _site/assets/site.css --minify",
     "build": "npm run clean && eleventy && npm run build:css",
-    "dev": "npm run clean && eleventy && (tailwindcss -i src/assets/input.css -o _site/assets/site.css --watch & eleventy --serve --quiet; wait)",
-    "encrypt": "scripts/encrypt.sh"
+    "dev": "npm run clean && eleventy && (tailwindcss -i src/assets/input.css -o _site/assets/site.css --watch & eleventy --serve --quiet; wait)"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
     "@tailwindcss/cli": "4.3.3",
-    "staticrypt": "3.5.4",
     "tailwindcss": "4.3.3"
   },
   "type": "module"
