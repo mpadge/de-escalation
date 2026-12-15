@@ -16,7 +16,6 @@ Every piece of text on the site that is not final. Each `id` matches a
 | `about-bios` | About | Alexander's short bio, drafted from the shared docs (Mark's bio and the "why this pairing" text are approved by the owner and no longer marked) | Alexander approves his text and the use of his affiliation | Partner |
 | `about-research` | About | Selected publications and research contexts for both partners | Alexander confirms his list and project names; owner has confirmed his own | Partner |
 | `contact-route` | Contact (`contact.md`) | "Details to follow": no contact address, form or email yet | Decide the contact route (address or EU-hosted form) before the site is public | Owner |
-| `privacy-legal` | Privacy (`privacy.md`) | Full privacy notice | Hosting details, data-request contact, legal check (SS-12) | Owner |
 
 ## Draft wording that is not marked on the site
 

@@ -10,5 +10,3 @@ The site is hosted with GitHub Pages (GitHub, Inc., USA). When you open a page, 
 ## Controller and your rights
 
 The controller is Dr Mark Padgham (see the [Impressum](/impressum/)). You have the rights of access, rectification, erasure, restriction, objection and data portability under the GDPR, and the right to complain to a data protection supervisory authority.
-
-{% placeholder "privacy-legal" %}Full privacy notice to follow, including hosting details and contact for data requests. Not yet legally checked.{% endplaceholder %}
