@@ -1,24 +1,19 @@
 ---
 title: Impressum
 ---
-## Status dieser Website
-
-Diese Website ist ein nichtkommerzieller Forschungsprototyp. Sie stellt Ideen
-und Beschreibungen von Simulationsmodellen zur Diskussion. Sie bietet keine
-Waren oder Dienstleistungen an, nimmt keine Aufträge entgegen und steht in
-keinem Zusammenhang mit einer gewerblichen Tätigkeit. Nichts hier ist ein
-Angebot oder eine Verpflichtung zur Erbringung von Leistungen.
 
 ## Verantwortlich für diese Website (§ 5 DDG, § 18 Abs. 2 MStV)
 
 **Dr. Mark Padgham**
 
-{% placeholder "impressum-address", "Angaben folgen" %}Geschäftsanschrift (c/o Coworking-Space): Straße und Hausnummer, Postleitzahl, Ort, Deutschland. Erforderlich vor jeder kommerziellen Nutzung.{% endplaceholder %}
+Hafenweg 16<br>48155 Münster, Germany
 
-{% placeholder "impressum-contact", "Angaben folgen" %}Funktionsbezogene E-Mail-Adresse und ein zweiter Weg zur direkten Kontaktaufnahme (Telefon oder Kontaktformular). Erforderlich vor jeder kommerziellen Nutzung.{% endplaceholder %}
+E-Mail: mark\<at\>mpadge.eu
 
-{% placeholder "impressum-vat", "Angaben folgen" %}Umsatzsteuer-ID, sofern vergeben; andernfalls streichen.{% endplaceholder %}
+Signal: [mpadge.93](https://signal.me/#eu/K75l3C4btAe5vWzLXE_pm3fK028dsRwfMpze3V0ObD5Lr8xIWs5Ld74YwWACUjxM)
+
+Bluesky: [@mpadge.eu](https://bsky.app/profile/mpadge.eu)
 
 ## Externe Links
 
-Diese Website verlinkt auf externe Veröffentlichungen. Auf deren Inhalte haben wir keinen Einfluss und übernehmen dafür keine Verantwortung.
+Diese Website verlinkt auf externe Veröffentlichungen. Auf deren Inhalte habe ich keinen Einfluss und übernehme dafür keine Verantwortung.

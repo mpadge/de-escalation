@@ -1,23 +1,19 @@
 ---
 title: Impressum
 ---
-## Status of this site
-
-This website is a non-commercial research prototype. It presents ideas and
-descriptions of simulation models for discussion. It offers no goods or
-services, takes no orders and is not associated with any commercial activity.
-Nothing on it is an offer or a commitment to provide services.
 
 ## Responsible for this site (§ 5 DDG, § 18 (2) MStV)
 
 **Dr Mark Padgham**
 
-{% placeholder "impressum-address" %}Business address (c/o co-working space): street and number, postcode, city, Germany. Required before any commercial use.{% endplaceholder %}
+Hafenweg 16<br>48155 Münster, Germany
 
-{% placeholder "impressum-contact" %}Role-based email address and a second direct contact (telephone or contact form). Required before any commercial use.{% endplaceholder %}
+Email: mark\<at\>mpadge.eu
 
-{% placeholder "impressum-vat" %}VAT ID, if one has been issued; otherwise delete.{% endplaceholder %}
+Signal: [mpadge.93](https://signal.me/#eu/K75l3C4btAe5vWzLXE_pm3fK028dsRwfMpze3V0ObD5Lr8xIWs5Ld74YwWACUjxM)
+
+Bluesky: [@mpadge.eu](https://bsky.app/profile/mpadge.eu)
 
 ## External links
 
-This site links to external publications. We have no control over their content and are not responsible for it.
+This site links to external publications. I have no control over their content and am not responsible for it.
