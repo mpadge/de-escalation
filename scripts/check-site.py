@@ -12,7 +12,7 @@ args = [a for a in sys.argv[1:] if a != "--public"]
 PUBLIC = "--public" in sys.argv[1:]
 root = pathlib.Path(args[0] if args else "_site")
 PREFIX = "/de-escalation/"
-LINK_HOSTS = {"doi.org", "pubmed.ncbi.nlm.nih.gov", "fgz-risc.de", "mpadge.eu"}  # outbound reference links only
+LINK_HOSTS = {"doi.org", "pubmed.ncbi.nlm.nih.gov", "fgz-risc.de", "mpadge.eu", "signal.me", "bsky.app"}  # outbound reference links only
 
 class P(HTMLParser):
     def __init__(s):
